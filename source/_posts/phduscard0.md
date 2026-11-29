@@ -102,7 +102,9 @@ Amex已经批了8k+的额度了。 不知道上信用局之后效果会怎么样
 
 [www.uscreditcardguide.com/discover-it](https://www.uscreditcardguide.com/discover-it/)
 
-只能开学生户，拿到100+朋友100. 如果是工作版本可以拿到200+100+朋友100. 小亏。
+只能开学生户，拿到100+朋友100. 如果是工作版本可以拿到200+100+朋友100. 
+
+referral link: https://i.capitalone.com/JO3JlcFKc
 
 #### Pros:
 
