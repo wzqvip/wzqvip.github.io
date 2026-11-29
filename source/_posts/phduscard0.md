@@ -8,7 +8,6 @@ tags:
   - "PHD"
 description: 拿到SSN了。接下来就要涉足更多卡片了。
 ---
-
 # 标题： PHD玩卡小记
 
 继俄亥俄-美卡小记-F1学生篇 之后的正文。  致谢 [【新手必读】美国信用卡新手入门攻略【2023年更新】](https://www.uscreditcardguide.com/a-guide-for-beginners/)
@@ -31,14 +30,15 @@ description: 拿到SSN了。接下来就要涉足更多卡片了。
   * [ ] Green
   * [ ] EveryDay
   * [ ] Amazon prime (later)
-  * [X] Hilton (副卡，第一张)
+  * [X] Hilton Honors (副卡，第一张)
 * [ ] BoA
   * [ ] [BoA Customized Cash Rewards](https://www.uscreditcardguide.com/bankamericard-cash-rewards-boa-123/)
 * [ ] Sofi
 * [ ] Fedality
 * [ ] Wells Fargo
-* [ ] Captial One (dead)
-* [ ] Discover
+* [ ] Captial One
+* [ ] Discover by Captial One
+  * [X] Discover It for Students
 
 之前因为是master自费上学并没有拿到SSN，于是拿走三张普通checking之后便完结了。 这学期成功转博，学校发工资了，也顺利~~（并不太顺利）~~拿到了SSN，也就是身份卡，可以开更多卡片了。
 
@@ -70,13 +70,11 @@ Amex已经批了8k+的额度了。 不知道上信用局之后效果会怎么样
 
 这个的优点就是5%，比如walmart等。
 
-
 ### Venmo
 
 同上。但是只有账户没啥活动
 
 • **Venmo Stash** 机制选定 Walmart 或 Target 可享最高 **5% 返现**
-
 
 ### OnePay
 
@@ -84,14 +82,36 @@ Amex已经批了8k+的额度了。 不知道上信用局之后效果会怎么样
 
 这张卡的好处是可以从Walmart充值，~~然后可以把VISA/Master卡冲进去。~~
 
-
 ### Chase Checking
 
 这里放一个Chase checking。因为2025.8我开了Chase。导致我如果现在开信用卡前先开Checking放钱会导致拿不到奖励，但是这个要等2027.8才可以再次拿到奖励。
-
 
 ## Credit 卡
 
 碎碎念： 想冲CSP，预期1000-1250开卡收益。 但是查了资料比较麻烦。原因见上面的Chase Checking。 如果没有Chase checking户，仅凭副卡申请Chase信用卡有点悬。 但是5/24最好还是通过Chase起家。
 
 先写到这里后面更新。
+
+
+
+## 进展：
+
+之前不应该关户Chase的，preapproval给到了CSR，但是CFF申请了拒了，人工复合还是拒了。 和Gemini沟通后决定先开C1 Discover it cashback。一年后再去开Chase checking+搬砖。
+
+### Discover It
+
+[www.uscreditcardguide.com/discover-it](https://www.uscreditcardguide.com/discover-it/)
+
+只能开学生户，拿到100+朋友100. 如果是工作版本可以拿到200+100+朋友100. 小亏。
+
+#### Pros:
+
+5%季度返现 up to $1500消费 + 首年双倍。
+
+![1795992277084](image/phduscard0/1795992277084.png)
+
+还有一些C1S类似的返现 （C1）
+
+![1795992494507](image/phduscard0/1795992494507.png)
+
+![1795992504971](image/phduscard0/1795992504971.png)
