@@ -127,7 +127,12 @@
       `source/_posts/hello-world/` 整个文件夹一起删
 - [ ] 仓库瘦身（可选）：91 MB 里含一个 40 MB 群晖套件 `.zip` 与 12.7 MB `.spk`，
       嫌重可改用 GitHub Release 托管
-- [ ] 旧站 `blog.tacoin.site` 若确定关停：确认无其他引用；如需要可为旧链接做 301 跳转
+- [x] **旧域名已做 301**（2026-11-29 完成）：`blog.tacoin.site` / `tacoin.site` / `www.tacoin.site`
+      统一 301 到 `https://wzqvip.github.io`，路径与查询串都保留。
+      实现方式：Cloudflare 边缘 Redirect Rule（不是 DNS 能做到的），详见文末变更记录
+- [ ] ⚠️ **删掉落地时用的 Cloudflare 令牌**：`dsh-blog-redirect-tacoin`，
+      账号级权限、有效期到 2027-02-27，任务已完成，去
+      <https://dash.cloudflare.com/profile/api-tokens> 删除即可
 
 ### 旧 slug → 新 slug 对照（将来做重定向时用得上）
 
@@ -269,6 +274,7 @@
 | 2026-09-26 | README 新增 3.1 节「图形界面后台」并把原子节顺延为 3.2~3.7，文件速查表补 `.pages.yml` |
 | 2026-09-28 | 新增 `source/_drafts/about-v2.md`：重写「关于」页自述（原科技树是一棵没有重点的树）。内容依据 GitHub 仓库 + 个人主页 README + 本站文章，按「现在做什么 / 怎么走到这儿 / 会点什么 / 最近在折腾 / 这个博客写什么」重排 |
 | 2026-09-28 | 核查到两处过期信息（未改动，留给本人确认）：① `_config.fluid.yml` 的 `about.intro` 仍写「在读大学生 / 嵌入式开发工程师」，与实际情况（博士在读）不符；② GitHub 个人主页的博客链接指向 `https://blog.tacoin.site`，该域名 CNAME 到 GitHub Pages 但**只有 HTTP 能开、HTTPS 报证书错误**（Pages 里没配自定义域名） |
+| 2026-11-29 | **修好旧域名**：当时状态更糟了——`blog.tacoin.site` 因记录是灰云、GitHub 又改成对未配置自定义域名的 Host 直接 404，HTTP/HTTPS 全挂（`SEC_E_WRONG_PRINCIPAL`），裸域 521、www 超时。在 Cloudflare 边缘加 Single Redirect 规则：`blog.tacoin.site` + `tacoin.site` + `www.tacoin.site` → 301 → `https://wzqvip.github.io` + 原路径，保留查询串。同时把 `blog` / `www` 两条 CNAME 改为橙云（Redirect 规则只在被代理的流量上生效）。**只动了 2 条 CNAME**，MX（Cloudflare 邮件路由）、DMARC/DKIM/SPF、`_acme-challenge`、google-site-verification、以及 ha/cp/rd/syno/photo/rec/pvehome/firefox/mc/fn 等子域一律未碰。验收 7 个用例全绿 |
 
 ---
 
