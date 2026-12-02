@@ -116,9 +116,11 @@ content:
             - HomeServer
             - HTTPS
             - Intel
+            - Jetson
             - KVM
             - Linux
             - NAS
+            - NVIDIA
             - OpenWrt
             - PVE
             - Python
@@ -238,9 +240,11 @@ content:
             - HomeServer
             - HTTPS
             - Intel
+            - Jetson
             - KVM
             - Linux
             - NAS
+            - NVIDIA
             - OpenWrt
             - PVE
             - Python
