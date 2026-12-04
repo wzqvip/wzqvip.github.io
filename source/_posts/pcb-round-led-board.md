@@ -30,7 +30,7 @@ index_img: "/posts/pcb-round-led-board/lit-618x640.jpg"
 
 [![](pcbs-480x380.jpg)](pcbs.jpg)
 
-三块打样回来的空板，右下那块背面印着 `Designed by Tacoin` 和序列号 `755978R_Y123_250506`。
+三块打样回来的空板，右下那块背面印着 `Designed by Tacoin`，以及嘉立创客编号 `755978R_Y123_250506`（JLC 会把客编打在丝印上）。
 
 [![](fpc-buttons-480x477.jpg)](fpc-buttons.jpg)
 
