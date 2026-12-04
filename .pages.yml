@@ -117,9 +117,11 @@ content:
             - HomeServer
             - HTTPS
             - Intel
+            - internship
             - Jetson
             - KVM
             - Linux
+            - machine-learning
             - NAS
             - NVIDIA
             - OpenWrt
@@ -135,6 +137,7 @@ content:
             - Theme
             - Tobii
             - ubuntu
+            - video-compression
             - VLAN
             - Vocechat
             - WES
@@ -242,9 +245,11 @@ content:
             - HomeServer
             - HTTPS
             - Intel
+            - internship
             - Jetson
             - KVM
             - Linux
+            - machine-learning
             - NAS
             - NVIDIA
             - OpenWrt
@@ -260,6 +265,7 @@ content:
             - Theme
             - Tobii
             - ubuntu
+            - video-compression
             - VLAN
             - Vocechat
             - WES

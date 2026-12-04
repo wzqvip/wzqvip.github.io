@@ -322,6 +322,7 @@
 | 2026-12-03 | 新增「作品集」板块 `/pcb/`：`PCB` 分类（`.pages.yml` posts/drafts 两份同步）、`scripts/pcb.js`、导航栏入口。验证过 PCB 文章会进 `/pcb/` 且**保留在首页**，拆解页 7 张卡片不受影响；无文章时 `/pcb/` 显示占位不 404 |
 | 2026-12-03 | 修掉两个既有小 bug：① 生成器页面（`/teardown/` `/pcb/`）底部被强行注入 giscus 评论区 —— Fluid 判断「非 post 非 page 就注入」，补 `__page: true` 后 `comments: false` 才生效；② 「拆解」菜单的 `icon-cube-fill` 在主题加载的两个 alicdn iconfont 里都不存在，图标一直空白，换成 `icon-eye`，并把可用类名来源写进 `_config.fluid.yml` 注释 |
 | 2026-12-03 | 验证嘉立创EDA 的 Gerber 渲染链路可用：`pcb-stackup` 直接吃原名（`Gerber_TopLayer.GTL` / `Gerber_BoardOutline.GKO` / `Drill_PTH_Through.DRL`），无需改名；只取 9 个层，跳过 `Drill_PTH_Through_Via`（嘉立创专用，与钻孔重复）/`GTA`/`GBA`/`GME`/`GDL`/`GTP`/`GBP` |
+| 2026-12-04 | 新增**全英文**文章 `comma-video-compression-challenge`（comma.ai 视频压缩挑战的负结果 + 找 2027 暑期实习）。配图 `bit-budget.png` 是用 `squarify` 画的树状图（102.9 KB token 流的字节构成），**16:10 尺寸直接当首页封面**，正文只写文件名。`.pages.yml` 补 `video-compression` / `machine-learning` / `internship` 三个标签（53 → 56 项，posts/drafts 同步） |
 
 ---
 
