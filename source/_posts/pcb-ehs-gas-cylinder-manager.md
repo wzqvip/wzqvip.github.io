@@ -31,7 +31,7 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/baseboard-3d.png"
 
 | 器件 | 作用 |
 | --- | --- |
-| **E18-MS1PA1** | Zigbee 模块（带功放版本） |
+| **E18-MS1PCU** | Zigbee 模块（Ebyte，实物照片上的型号） |
 | **CH340C** | USB 转串口，调试与烧录 |
 | **Arduino Nano 座** | 主控直接插成品核心板，不焊接 |
 | 排针 | 引到屏幕底板 |
@@ -46,7 +46,7 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/baseboard-3d.png"
 
 [![](terminal-photo-480x360.jpg)](terminal-photo.jpg)
 
-终端主板装好之后：中间那块蓝色的是插上去的 Arduino Nano 核心板，右侧是 `E18-MS1PCU` Zigbee 模块，左边是 CH340C 的 USB-C。板子用尼龙柱架起来，底下还留着屏幕接口。
+终端主板装好之后：中间那块蓝色的是插上去的 Arduino Nano 核心板，右侧是 Ebyte `E18-MS1PCU` Zigbee 模块，左边是 CH340C 的 USB-C。板子用尼龙柱架起来，底下还留着屏幕接口。
 
 测试记录 **待你补充**。
 
