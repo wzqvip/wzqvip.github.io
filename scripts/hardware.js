@@ -116,7 +116,7 @@ hexo.extend.generator.register('hardware', function (locals) {
   }).join('');
 
   const intro = posts.length
-    ? `<p class="td-intro">硬件杂谈：从 2017 年第一个鞋盒开始装过的机器，`
+    ? `<p class="td-intro">硬件杂谈：从自己装过的电脑主机，`
       + `以及本科（计算机）期间画的 PCB 板子。每篇都写清配置、成本和踩过的坑，`
       + `共 ${posts.length} 篇。</p>`
     : '<p class="td-intro">硬件内容整理中。</p>';
