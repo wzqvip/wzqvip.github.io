@@ -4,7 +4,7 @@ date: 2026-12-03 23:20:36
 categories:
   - "PCB"
 description: "25.9×23.4mm 的 MPPT 充电模块，两版对比：从直连原型到带完整输入输出整流的版本"
-index_img: "/posts/pcb-mppt-charger/mppt-v2-top.svg"
+index_img: "/posts/pcb-mppt-charger/mppt-v2-3d.png"
 ---
 
 # MPPT 太阳能充电板

@@ -4,7 +4,7 @@ date: 2026-12-03 23:22:43
 categories:
   - "PCB"
 description: "把 CC1101、NRF24L01 和 433/868/915 三频段塞进一块 Flipper 扩展板：ALL IN ONE"
-index_img: "/posts/pcb-flipper-rf-shield/rf-shield-top.svg"
+index_img: "/posts/pcb-flipper-rf-shield/rf-shield-3d.png"
 ---
 
 # Flipper Zero 的 RF 扩展板

@@ -4,7 +4,7 @@ date: 2026-12-03 23:18:44
 categories:
   - "PCB"
 description: "70×70mm 四层与双层两版圆板，背面是上海科技大学校徽丝印"
-index_img: "/posts/pcb-round-badge-board/badge-4l-top.svg"
+index_img: "/posts/pcb-round-badge-board/badge-4l-3d.png"
 ---
 
 # 圆形纪念板

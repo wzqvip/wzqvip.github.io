@@ -4,7 +4,7 @@ date: 2026-12-03 23:20:25
 categories:
   - "PCB"
 description: "课程作业里的两块板：多路电源测试板（1.8/2.5/3.3/5.0V）和带 LT5805A 的 IoT 节点板"
-index_img: "/posts/pcb-low-power-iot-coursework/iot-device-top.svg"
+index_img: "/posts/pcb-low-power-iot-coursework/iot-device-3d.png"
 ---
 
 # 低功耗物联网课程作业

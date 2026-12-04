@@ -4,7 +4,7 @@ date: 2026-12-03 23:21:41
 categories:
   - "PCB"
 description: "SimpleMesh —— 全 0603、整板 7 个贴片元件、拿把烙铁就能盲焊的远程低功耗 Mesh 节点"
-index_img: "/posts/pcb-t-mesh/esp32s3-top.svg"
+index_img: "/posts/pcb-t-mesh/esp32s3-3d.png"
 ---
 
 # T-Mesh / SimpleMesh

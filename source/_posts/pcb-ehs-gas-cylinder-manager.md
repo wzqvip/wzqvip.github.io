@@ -4,7 +4,7 @@ date: 2026-12-03 23:15:19
 categories:
   - "PCB"
 description: "上科大 EHS 气瓶管理：Zigbee 组网 + 低功耗墨水屏的两板方案，底板 71×38mm、终端主板 91×46mm"
-index_img: "/posts/pcb-ehs-gas-cylinder-manager/baseboard-top.svg"
+index_img: "/posts/pcb-ehs-gas-cylinder-manager/baseboard-3d.png"
 ---
 
 # EHS 实验室气瓶管理系统
