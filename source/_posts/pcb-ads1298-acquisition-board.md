@@ -3,7 +3,7 @@ title: "[PCB] ESP32 + ADS1298 迷你采集板（6 层）与开发套件"
 date: 2026-12-03 23:25:54
 categories:
   - "PCB"
-description: "6 层 32×30mm 生物电采集板：ESP32-PICO-D4 + ADS1298 前端，配套 debug 小板和四区 dev kit"
+description: "6 层生物电采集板：ESP32-PICO-D4 + ADS1298 前端，配套 debug 小板和四区 dev kit"
 index_img: "/posts/pcb-ads1298-acquisition-board/mini-front-480x379.jpg"
 ---
 
