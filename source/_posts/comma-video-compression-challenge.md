@@ -146,8 +146,6 @@ I'm a PhD student at Ohio State, and I like problems where the unit of progress 
 
 **I'm looking for a Summer 2027 internship** in ML systems, inference optimization, or anything codec-shaped — compression, on-device deployment, evaluation infrastructure. I'm on an F-1 visa, so a summer internship goes through CPT.
 
-- GitHub: [wzqvip](https://github.com/wzqvip)
-- Email: [wang.20306@osu.edu](mailto:wang.20306@osu.edu)
-- Everything else: [this blog](https://wzqvip.github.io)
+Find me on [GitHub](https://github.com/wzqvip).
 
 Thanks to the people ahead of me on the leaderboard, especially `darskkaa` (#157, and #151/#140 before it) for publishing a decoder that made this measurement possible, and #140/#146/#150 for negative results that lined up with mine.

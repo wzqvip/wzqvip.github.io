@@ -142,7 +142,7 @@ front-matter 已经按「关于」页写好了，定稿后直接一条命令就�
 
 ---
 
-[GitHub](https://github.com/wzqvip) · 邮箱：[wang.20306@osu.edu](mailto:wang.20306@osu.edu)
+[GitHub](https://github.com/wzqvip)
 
 <!--
 【关于 about.intro 的建议】
