@@ -81,3 +81,60 @@
   if (document.querySelector('#board .col-12')) init();
   else document.addEventListener('DOMContentLoaded', init);
 })();
+
+/**
+ * 图片灯箱：拆掉「图片外面套着一个指向它自己的 <a>」
+ * =============================================================================
+ * 主题（Fluid）自带的 fancybox 放大，选择器是：
+ *     .markdown-body :not(a) > img, .markdown-body > img
+ * 也就是**只处理没有被 <a> 包住的图片**。
+ *
+ * 而从 WordPress 迁移过来的文章，正文里普遍是这个结构：
+ *     <a href="x.jpg"><img src="x.jpg"></a>
+ * 主题直接跳过 → 点图片就是「直接打开那张 jpg」，然后得手动后退。
+ * （`hello-world` 这种手写的文章没套 <a>，所以一直是好的，这也是为什么
+ *   问题只在部分文章上出现。）
+ *
+ * 这段代码在主题加载 fancybox 之前，把这类 <a> 拆掉，让 <img> 回到 <p> 下面，
+ * 主题就会用它自己那套 fancybox 包起来 —— 点开是灯箱预览，
+ * 点图外空白处或按 ESC 关闭。
+ *
+ * 三条**全都满足**才拆，避免误伤正常链接：
+ *   1. <a> 里没有任何文字，子元素只有 <img> / <picture>；
+ *   2. href 指向图片文件（.jpg/.png/.webp…），不是页面；
+ *   3. <a> 上没有 data-fancybox —— 那是主题自己加的，拆了会坏。
+ * 所以「点缩略图进文章页」「点图进附件」这类链接不受影响。
+ *
+ * 万一这段没跑起来（或者以后主题改了选择器），行为会退化成现在这样：
+ * 点图打开原图。属于可接受的兜底，不会点不动。
+ * =============================================================================
+ */
+(function unwrapImageLinks() {
+  'use strict';
+
+  var IMAGE_URL = /\.(?:png|jpe?g|gif|webp|avif|bmp|svg)(?:[?#].*)?$/i;
+  var root = document.querySelector('.markdown-body');
+  if (!root) return;
+
+  var anchors = root.querySelectorAll('a[href]');
+  // 倒序遍历：拆掉一个节点不影响前面待处理的下标
+  for (var i = anchors.length - 1; i >= 0; i--) {
+    var a = anchors[i];
+
+    if (a.hasAttribute('data-fancybox')) continue;   // 主题自己加的锚点
+    if ((a.textContent || '').trim()) continue;      // 有文字 = 正常链接
+    if (!a.querySelector('img')) continue;           // 里面没有图片
+    if (!IMAGE_URL.test(a.getAttribute('href') || '')) continue; // 指向页面
+
+    var onlyMedia = true;
+    for (var j = 0; j < a.children.length; j++) {
+      var tag = a.children[j].tagName;
+      if (tag !== 'IMG' && tag !== 'PICTURE') { onlyMedia = false; break; }
+    }
+    if (!onlyMedia) continue;
+
+    var frag = document.createDocumentFragment();
+    while (a.firstChild) frag.appendChild(a.firstChild);
+    if (a.parentNode) a.parentNode.replaceChild(frag, a);
+  }
+})();

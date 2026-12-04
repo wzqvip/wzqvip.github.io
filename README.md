@@ -350,6 +350,31 @@ marked:
 > 正文走 `postAsset` 解析，只写文件名 `cover.png` 就行，写成根路径虽然也能显示，
 > 但一旦将来改 permalink 就全断了。
 
+### 点图片放大（灯箱）
+
+正文里的图片点一下会**弹层放大**（Fluid 主题自带的 fancybox），
+再点图片外的空白处、按 <kbd>Esc</kbd>、或点右上角 × 都能关掉；
+左右箭头切上一张/下一张，鼠标滚轮缩放。
+
+但主题的放大**只管「没有被 `<a>` 包住的图片」**（选择器是
+`.markdown-body :not(a) > img`），而 WordPress 导出的正文普遍是
+
+```html
+<a href="x.jpg"><img src="x.jpg"></a>
+```
+
+这种「图片套着自己链接」的写法会被主题跳过 —— 点了就变成直接打开那张 jpg。
+所以 `source/js/custom.js` 里加了一段：在主题初始化之前，把这类
+「只包一张图、链接又指向图片本身」的 `<a>` 拆掉，图片回到 `<p>` 下面，
+主题就会接管。全站有 92 处属于这种结构。
+
+> 拆的条件三条全满足才动手：① `<a>` 里没有文字、子元素只有 img；
+> ② href 指向图片文件（`.jpg/.png/.webp…`）；③ 没有 `data-fancybox`（那是主题加的）。
+> 所以「点缩略图进文章页」这类正常链接不受影响。
+>
+> 想让某张图**点开就是原图、不要灯箱**？给它套一个普通链接即可：
+> `[![描述](x.jpg)](https://example.com)` —— 带文字或指向页面时不会被拆。
+
 ---
 
 ## 五、Giscus 配置备忘
@@ -477,6 +502,7 @@ npm run build        # 只编译，产物在 public/
 | 现象 | 原因与解决 |
 | --- | --- |
 | 图片显示不出来 | 正文里的图片路径多写了一层文件夹名。改成 `![](cover.png)`，见[第四节](#四-图片引用规范最重要) |
+| 点图片直接打开了 jpg，还得手动后退 | 这张图外面套了一个指向它自己的 `<a>`，主题的灯箱会跳过这种结构。`source/js/custom.js` 已自动拆掉这类锚点（只拆「纯图片 + 链接指向图片」的），正常情况下不用管；如果某张图仍然跳走，检查它是不是被包在带文字的链接里 |
 | 首页封面图 404 | `index_img` 写的是**根路径**（必须以 `/` 开头），例如老文章用 `/posts/<slug>/xxx.png`，后台上传的图用 `/img/uploads/xxx.png`。写成相对路径会被 `url_for()` 拼错 |
 | 评论区显示配置错误 | 先跑[第二节的自检命令](#-一条命令自检-giscus-是否配置正确)定位：报 App 未安装 / Discussions 未开 / 分类 ID 不对，各有对应处理方式 |
 | 推送到 `main` 后网站没变化 | 按顺序排查：① 看 [Actions](https://github.com/wzqvip/wzqvip.github.io/actions) 里 `Deploy Hexo Blog` 是否失败；② 确认 Pages 来源仍是 `gh-pages`；③ **耐心等 1～10 分钟**——`gh-pages` 更新后 GitHub 还会再跑一次 `pages-build-deployment`，之后 CDN 仍可能缓存旧版本。想立刻确认是否已生效，可在网址后加个参数绕过缓存，例如 `?v=2` |
@@ -504,7 +530,7 @@ npm run build        # 只编译，产物在 public/
 | `_config.fluid.yml` → `home_intro` | 首页简介区的文案（不用改代码） | ✅ 随便改 |
 | `tools/` | 一次性工具（WordPress 迁移、封面挑选、`pcb-render.cjs` 把立创EDA 的 Gerber 渲染成 SVG 预览），**不参与构建** | ✅ 不用管 |
 | `source/css/custom.css` | 自定义样式：首页卡片与瀑布流 + 拆解板块网格 | ✅ 随便改 |
-| `source/js/custom.js` | 首页瀑布流的分栏脚本（把卡片分进两列） | ⚠️ 改前先读注释 |
+| `source/js/custom.js` | 首页瀑布流分栏 + 图片灯箱前处理（拆掉包住图片的无用 `<a>`，让主题的 fancybox 接管） | ⚠️ 改前先读注释 |
 | `source/img/` | 全站公共图片目录（目前是空的；`source/img/uploads/` 是网页版后台的媒体库，老文章的图都在各自的 `source/_posts/<slug>/` 里） | ✅ 可新增 |
 | `source/about/index.md` | 「关于」页面 | ✅ 可改 |
 | `.pages.yml` | **网页版后台（Pages CMS）的配置**：定义后台能编辑哪些字段 | ⚠️ 改前先读注释 |
