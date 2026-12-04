@@ -445,3 +445,105 @@
   object-fit: contain;
   background-color: color-mix(in srgb, var(--board-bg-color) 88%, var(--text-color));
 }
+
+/* ==========================================================================
+   5. 图片灯箱（source/js/custom.js 末尾的 lightbox 用）
+   --------------------------------------------------------------------------
+   主题自带的 fancybox 已关掉（见 _config.fluid.yml 的 post.image_zoom），
+   原因：它跳过被 <a> 包住的图（本站大量「缩略图链原图」写法），
+   而且不会放大小图、不支持滚轮缩放。这套样式配合自写灯箱：
+   打开时按视口 92% 等比适配，滚轮缩放，拖拽平移。
+   ========================================================================== */
+
+body.lb-open {
+  overflow: hidden;
+}
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* 高于导航栏(1030)和返回顶部按钮 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.93);
+  cursor: zoom-out;
+}
+
+.lb[hidden] {
+  display: none;
+}
+
+.lb-img {
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
+  transform-origin: center center;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lb-img--ready {
+  opacity: 1;
+}
+
+.lb-img:active {
+  cursor: grabbing;
+}
+
+.lb-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.lb-close:hover,
+.lb-close:focus-visible {
+  opacity: 1;
+}
+
+.lb-foot {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  text-align: center;
+  pointer-events: none;
+  /* 图片往往铺满到页面底部，文字压在图上要能看清 */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.7);
+}
+
+.lb-cap {
+  display: block;
+  margin-bottom: 4px;
+  color: #f0f0f0;
+  font-size: 14px;
+}
+
+.lb-tip {
+  color: #9aa0a6;
+  font-size: 12px;
+}
+
+@media (max-width: 575px) {
+  .lb-tip {
+    font-size: 11px;
+  }
+}

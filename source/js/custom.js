@@ -83,58 +83,235 @@
 })();
 
 /**
- * 图片灯箱：拆掉「图片外面套着一个指向它自己的 <a>」
+ * 图片灯箱（自写，替代主题自带的 fancybox）
  * =============================================================================
- * 主题（Fluid）自带的 fancybox 放大，选择器是：
- *     .markdown-body :not(a) > img, .markdown-body > img
- * 也就是**只处理没有被 <a> 包住的图片**。
+ * 为什么不用主题自带的放大（post.image_zoom / fancybox，已在
+ * _config.fluid.yml 里关掉）：
+ *   1. 它的选择器是 `.markdown-body :not(a) > img` —— 只处理没有被 <a> 包住的
+ *      图片；而本站文章大量是「缩略图链原图」的写法：
+ *          [![](modules-480x354.jpg)](modules.jpg)
+ *      去掉链接后就只剩 480px 的缩略图，点开根本不是放大后的样子。
+ *   2. fancybox 不会把比视口小的图放大，也不支持滚轮缩放。
  *
- * 而从 WordPress 迁移过来的文章，正文里普遍是这个结构：
- *     <a href="x.jpg"><img src="x.jpg"></a>
- * 主题直接跳过 → 点图片就是「直接打开那张 jpg」，然后得手动后退。
- * （`hello-world` 这种手写的文章没套 <a>，所以一直是好的，这也是为什么
- *   问题只在部分文章上出现。）
- *
- * 这段代码在主题加载 fancybox 之前，把这类 <a> 拆掉，让 <img> 回到 <p> 下面，
- * 主题就会用它自己那套 fancybox 包起来 —— 点开是灯箱预览，
- * 点图外空白处或按 ESC 关闭。
- *
- * 三条**全都满足**才拆，避免误伤正常链接：
- *   1. <a> 里没有任何文字，子元素只有 <img> / <picture>；
- *   2. href 指向图片文件（.jpg/.png/.webp…），不是页面；
- *   3. <a> 上没有 data-fancybox —— 那是主题自己加的，拆了会坏。
- * 所以「点缩略图进文章页」「点图进附件」这类链接不受影响。
- *
- * 万一这段没跑起来（或者以后主题改了选择器），行为会退化成现在这样：
- * 点图打开原图。属于可接受的兜底，不会点不动。
+ * 这里的行为：
+ *   · 点正文图片 → 全屏弹层；
+ *   · 图片地址优先取外层 <a href>（原图），没有链接才退回 img 的 src；
+ *   · 打开时按「视口 92%」等比适配 —— 小图放大、大图缩小，
+ *     和图片本身的分辨率无关，只看窗口多大；
+ *   · 滚轮缩放（以光标位置为锚点，范围 0.2×～8×），按住拖动平移；
+ *   · 点空白处 / 右上角 × / Esc 关闭；← → 切换同一篇文章的上一张/下一张。
  * =============================================================================
  */
-(function unwrapImageLinks() {
+(function lightbox() {
   'use strict';
 
+  var FIT = 0.92;        // 适配后最多占视口的比例
+  var Z_MIN = 0.2;       // 缩放倍数（相对「刚好放下」= 1×）
+  var Z_MAX = 8;
+  var Z_STEP = 1.15;     // 滚轮一格的缩放系数
   var IMAGE_URL = /\.(?:png|jpe?g|gif|webp|avif|bmp|svg)(?:[?#].*)?$/i;
+
   var root = document.querySelector('.markdown-body');
   if (!root) return;
 
-  var anchors = root.querySelectorAll('a[href]');
-  // 倒序遍历：拆掉一个节点不影响前面待处理的下标
-  for (var i = anchors.length - 1; i >= 0; i--) {
-    var a = anchors[i];
+  var box = null;
+  var el = null;
+  var cap = null;
+  var items = [];
+  var idx = 0;
+  var natW = 0;
+  var natH = 0;
+  var fit = 1;
+  var zoom = 1;
+  var tx = 0;
+  var ty = 0;
+  var drag = null;
+  var moved = false;
 
-    if (a.hasAttribute('data-fancybox')) continue;   // 主题自己加的锚点
-    if ((a.textContent || '').trim()) continue;      // 有文字 = 正常链接
-    if (!a.querySelector('img')) continue;           // 里面没有图片
-    if (!IMAGE_URL.test(a.getAttribute('href') || '')) continue; // 指向页面
-
-    var onlyMedia = true;
-    for (var j = 0; j < a.children.length; j++) {
-      var tag = a.children[j].tagName;
-      if (tag !== 'IMG' && tag !== 'PICTURE') { onlyMedia = false; break; }
-    }
-    if (!onlyMedia) continue;
-
-    var frag = document.createDocumentFragment();
-    while (a.firstChild) frag.appendChild(a.firstChild);
-    if (a.parentNode) a.parentNode.replaceChild(frag, a);
+  function isImageUrl(url) {
+    return !!url && IMAGE_URL.test(url);
   }
+
+  /** 一张图「应该显示的那一张」：外层 <a> 指向图片时用原图，否则用 src */
+  function urlOf(img) {
+    var a = img.parentElement && img.parentElement.tagName === 'A' ? img.parentElement : null;
+    var href = a ? (a.getAttribute('href') || '') : '';
+    if (isImageUrl(href)) return href;
+    return img.getAttribute('data-src') || img.getAttribute('src') || '';
+  }
+
+  function collect() {
+    return Array.prototype.slice.call(root.querySelectorAll('img'));
+  }
+
+  function computeFit() {
+    fit = Math.min(
+      (window.innerWidth * FIT) / natW,
+      (window.innerHeight * FIT) / natH
+    );
+  }
+
+  function layout() {
+    if (!el) return;
+    el.style.width = natW + 'px';
+    el.style.height = natH + 'px';
+    el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + (fit * zoom) + ')';
+  }
+
+  function show(i) {
+    if (!items.length) return;
+    idx = ((i % items.length) + items.length) % items.length;
+
+    var source = items[idx];
+    var url = urlOf(source);
+    if (!url) return;
+
+    zoom = 1;
+    tx = 0;
+    ty = 0;
+
+    var alt = source.getAttribute('alt') || '';
+    el.alt = alt;
+    cap.textContent = alt;
+    cap.style.display = alt ? '' : 'none';
+
+    // SVG 之类没有内在尺寸的图，用它在正文里的显示比例兜底
+    var rect = source.getBoundingClientRect();
+
+    el.classList.remove('lb-img--ready');
+    el.onerror = function () { el.classList.add('lb-img--ready'); };
+    el.onload = function () {
+      natW = el.naturalWidth || 0;
+      natH = el.naturalHeight || 0;
+      if (!natW || !natH) {
+        natW = rect.width || 1200;
+        natH = rect.height || 800;
+      }
+      computeFit();
+      layout();
+      el.classList.add('lb-img--ready');
+    };
+
+    el.src = url;
+    if (el.complete) el.onload();   // 命中缓存时 load 事件不一定再触发
+  }
+
+  function open(target) {
+    if (!box) build();
+    var list = collect();
+    var i = list.indexOf(target);
+    if (i < 0) return;
+
+    items = list;
+    show(i);
+
+    box.hidden = false;
+    document.body.classList.add('lb-open');
+    // 锁滚动条会少掉 15px 宽度，补一下避免页面横跳
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = sw > 0 ? sw + 'px' : '';
+  }
+
+  function close() {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.body.classList.remove('lb-open');
+    document.body.style.paddingRight = '';
+    el.removeAttribute('src');
+    el.style.width = '';
+    el.style.height = '';
+    el.style.transform = '';
+  }
+
+  function build() {
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML =
+      '<img class="lb-img" alt="" draggable="false">' +
+      '<button class="lb-close" type="button" aria-label="关闭">×</button>' +
+      '<div class="lb-foot"><span class="lb-cap"></span>' +
+      '<span class="lb-tip">滚轮缩放 · 拖动平移 · 点空白处或 Esc 关闭</span></div>';
+    document.body.appendChild(box);
+
+    el = box.querySelector('.lb-img');
+    cap = box.querySelector('.lb-cap');
+
+    box.querySelector('.lb-close').addEventListener('click', function (e) {
+      e.stopPropagation();
+      close();
+    });
+
+    // —— 拖动平移 + 点空白关闭 ——
+    box.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || (e.target.closest && e.target.closest('.lb-close'))) return;
+      drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+      moved = false;
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      var dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      tx = drag.tx + dx;
+      ty = drag.ty + dy;
+      layout();
+    });
+    window.addEventListener('mouseup', function () { drag = null; });
+    box.addEventListener('click', function (e) {
+      if (moved) { moved = false; return; }   // 拖完松手不算「点空白」
+      if (e.target === box) close();
+    });
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // —— 滚轮缩放（以光标为锚点）——
+    box.addEventListener('wheel', function (e) {
+      if (box.hidden) return;
+      e.preventDefault();
+      var next = Math.min(Z_MAX, Math.max(Z_MIN, zoom * (e.deltaY < 0 ? Z_STEP : 1 / Z_STEP)));
+      if (next === zoom) return;
+      var real = next / zoom;
+      var r = el.getBoundingClientRect();
+      var ox = e.clientX - (r.left + r.width / 2);
+      var oy = e.clientY - (r.top + r.height / 2);
+      tx += ox * (1 - real);
+      ty += oy * (1 - real);
+      zoom = next;
+      layout();
+    }, { passive: false });
+
+    // —— 键盘 ——
+    document.addEventListener('keydown', function (e) {
+      if (!box || box.hidden) return;
+      if (e.key === 'Escape') { close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    });
+
+    // —— 窗口变化重新适配 ——
+    window.addEventListener('resize', function () {
+      if (!box || box.hidden) return;
+      computeFit();
+      zoom = 1;
+      tx = 0;
+      ty = 0;
+      layout();
+    });
+  }
+
+  // 点击委托：正文里的图片一律交给灯箱，阻止外层链接跳走
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest ? e.target.closest('.markdown-body img') : null;
+    if (!img || !root.contains(img)) return;
+
+    var a = img.parentElement && img.parentElement.tagName === 'A' ? img.parentElement : null;
+    // 指向页面的正常链接（比如点缩略图进文章页）放行
+    if (a && !isImageUrl(a.getAttribute('href'))) return;
+
+    e.preventDefault();
+    open(img);
+  });
 })();
