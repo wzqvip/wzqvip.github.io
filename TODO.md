@@ -202,10 +202,22 @@
 
 ### 待办
 
-- [ ] **PCB 作品集待补内容**：脚手架已就绪，等第一块板的 Gerber。
-      导出清单：Gerber（制造 → 生成PCB制板文件，zip 自带钻孔）、原理图 PDF、
-      BOM CSV、3D 预览截图；源工程 `.epro` 是否公开由本人决定。
-      另外打算单独开 `wzqvip/pcb-designs` 仓库放源文件和 Gerber
+- [x] **Gerber 渲染链路跑通**（2026-12-03）：`tools/pcb-render.cjs` 把立创EDA 导出的
+      zip 直接渲染成 top/bottom SVG。实测立创EDA 原始文件名（`Gerber_TopLayer.GTL` /
+      `Gerber_BoardOutlineLayer.GKO` / `Drill_PTH_Through.DRL`）可直接识别，无需改名。
+      E:\ChromeDownload\PCB 里 15 个 Gerber 全部渲染成功（`_renders/` 下有对照表）
+
+### 待办
+
+- [ ] **PCB 作品集：等本人确认板名与分组**（15 个 Gerber 已渲染，见
+      `E:\ChromeDownload\PCB\_renders\contact-sheet.png`）。待定：
+      ① `PCB11` 出现 3 次、其中 03 与 12 是同一块 esp32-super-button（重复导出），
+         要保留哪一份；② 05 与 13 同为 70×70 圆板（4 层/2 层），是两版还是两块不同的板；
+      ③ 07/08 同为 MPPT（v1/v2），是发一篇还是拆两篇；④ 04/09/13 的板名
+- [ ] **PCB 作品集：写文章**。第一块建议用 **T-mesh / T-Meshatics**（`.epro2` 里
+      自带完整工程介绍和图文 description，素材最全）
+- [ ] **PCB 源文件托管**：单独开 `wzqvip/pcb-designs` 仓库放 Gerber + `.epro2`；
+      `.epro2` 公开等于完全开源，哪些公开由本人决定
 - [ ] **手动启用 Pages CMS（只有第一次需要，需浏览器登录）**：
       打开 <https://app.pagescms.org> → GitHub 登录 → 安装它的 GitHub App
       → 只授权本仓库 → 选中仓库即可看到三个栏目

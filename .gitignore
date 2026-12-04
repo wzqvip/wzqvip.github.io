@@ -21,3 +21,6 @@ npm-debug.log*
 .env
 .env.local
 *.pem
+
+# tools 下的本地依赖（pcb-render 需要 pcb-stackup）
+tools/node_modules/
