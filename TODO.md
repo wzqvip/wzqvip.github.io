@@ -323,9 +323,6 @@
 | 2026-12-03 | 修掉两个既有小 bug：① 生成器页面（`/teardown/` `/pcb/`）底部被强行注入 giscus 评论区 —— Fluid 判断「非 post 非 page 就注入」，补 `__page: true` 后 `comments: false` 才生效；② 「拆解」菜单的 `icon-cube-fill` 在主题加载的两个 alicdn iconfont 里都不存在，图标一直空白，换成 `icon-eye`，并把可用类名来源写进 `_config.fluid.yml` 注释 |
 | 2026-12-03 | 验证嘉立创EDA 的 Gerber 渲染链路可用：`pcb-stackup` 直接吃原名（`Gerber_TopLayer.GTL` / `Gerber_BoardOutline.GKO` / `Drill_PTH_Through.DRL`），无需改名；只取 9 个层，跳过 `Drill_PTH_Through_Via`（嘉立创专用，与钻孔重复）/`GTA`/`GBA`/`GME`/`GDL`/`GTP`/`GBP` |
 | 2026-12-04 | 新增**全英文**文章 `comma-video-compression-challenge`（comma.ai 视频压缩挑战的负结果 + 找 2027 暑期实习）。配图 `bit-budget.png` 是用 `squarify` 画的树状图（102.9 KB token 流的字节构成），**16:10 尺寸直接当首页封面**，正文只写文件名。`.pages.yml` 补 `video-compression` / `machine-learning` / `internship` 三个标签（53 → 56 项，posts/drafts 同步） |
-
----
-
 | 2026-12-04 | 新增「硬件」板块 `/hardware/`（`scripts/hardware.js` + 导航栏入口），与新文章《自组八盘位 NAS：瀚存见方 L8 + 5600G》（`nas-hancun-l8`，日期 2025-06-01）。和 `/pcb/` 一样不从首页剔除；没有文章时也生成页面。`.pages.yml` 分类补 `Hardware`（posts / drafts 两份）。6 张装机照片从 17 MB 压到 2.2 MB（1600px 原图 + 480/640 缩略图） |
 | 2026-12-04 | **板块合并**：删除只收 `PCB` 的独立板块 `/pcb/`（`scripts/pcb.js` 已删），并入「硬件杂谈」`/hardware/`（`scripts/hardware.js` 改为收录 `Hardware` + `PCB` 两个分类）。导航栏「作品集」入口换成「硬件杂谈」，原来独立的「硬件」入口去掉（仍是 7 项）。同步更新 README 板块章节 / 文件表、`custom.css` 注释。验证：`/pcb/` 不再生成、`/hardware/` 20 张卡片按日期倒序、无评论区、导航 7 项 |
 | 2026-12-04 | 新增《联力 A4-H2O：审美回归之后的梦中情机》（`itx-a4-h2o`，2024-06）。这是装机系列的**审美转折点**：无光 ITX、散热装甲自己喷白、电源换猫扇、水冷换过两次（abee 退货 → NZXT X53 + 攀威 P12E），显卡 ProArt 4070 Ti Super。7 张照片 2.6 MB |
