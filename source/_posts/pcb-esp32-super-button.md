@@ -11,6 +11,10 @@ index_img: "/posts/pcb-esp32-super-button/board-3d.png"
 
 一块 **20 × 20 mm 的四层板**，丝印上直接写着 `esp32-super-button`。核心是 **ESP32 模组**（板中央那片带散热焊盘的模组位），正面一颗大尺寸按键，两侧引出两排半孔/焊盘。
 
+[![](modules-480x354.jpg)](modules.jpg)
+
+做了三块。中间那颗是按键，左边两颗已经把模组和按键都焊上了。
+
 ![](board-top.svg)
 
 ![](board-bottom.svg)

@@ -27,6 +27,12 @@ index_img: "/posts/pcb-mppt-charger/mppt-v2-3d.png"
 
 改版后丝印直接标了 **`MPPT`** 和 **`Designed by Tacoin`**，器件重新编号并且加了测试点。从这两张图能看出布局重新排过，功率路径更集中。
 
+## 实物
+
+[![](front-480x640.jpg)](front.jpg) [![](back-480x640.jpg)](back.jpg)
+
+正面能看清两颗 `R100` 采样电阻、`MPPT` 丝印和 `Designed by Tacoin`；背面是 `100` 标号的功率电感。板边那两排大焊盘直接焊电池线和太阳能板线。
+
 ## 两版之间改了什么
 
 **待你补充** — 这是这篇的核心：为什么改版、效率从多少变到多少、MPPT 算法是模拟的还是单片机的、实测给什么电池充。
