@@ -46,7 +46,7 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 
 ## 为什么这么设计
 
-**待你补充** — 当时的设计取舍：为什么选 Zigbee 而不是 WiFi、功耗预算、一个网关带多少节点、现场怎么装。这段是招聘方最想看的。
+有机会再聊。
 
 ## 实物
 
@@ -54,8 +54,8 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 
 终端主板装好之后：中间那块蓝色的是插上去的 Arduino Nano 核心板，右侧是 Ebyte `E18-MS1PCU` Zigbee 模块，左边是 CH340C 的 USB-C。板子用尼龙柱架起来，底下还留着屏幕接口。
 
-测试记录 **待你补充**。
+测试记录 （这部分有机会再聊）
 
 ## 复盘
 
-**待你补充** — 迭代过几版、踩过什么坑、如果重做会改什么。
+有机会再聊。

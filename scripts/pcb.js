@@ -129,7 +129,9 @@ hexo.extend.generator.register('pcb', function (locals) {
   }).join('');
 
   const intro = posts.length
-    ? `<p class="td-intro">PCB 设计作品：每块板都附 Gerber 渲染图、关键器件和复盘。共 ${posts.length} 块。</p>`
+    ? `<p class="td-intro">本科（计算机）期间做的板子：课程作业、兴趣，也有接的外包。`
+      + `每块附 Gerber 渲染图、关键器件和复盘；早期项目没那么完善，就当过程记录。`
+      + `共 ${posts.length} 块。</p>`
     : '<p class="td-intro">PCB 设计作品整理中，第一块板正在路上。</p>';
 
   return {

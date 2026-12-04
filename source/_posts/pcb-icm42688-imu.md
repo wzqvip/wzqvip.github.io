@@ -1,6 +1,6 @@
 ---
 title: "[PCB] ICM42688 IMU 开发板"
-date: 2026-12-03 23:23:23
+date: 2024-12-31 12:00:00
 categories:
   - "PCB"
 description: "把 TDK InvenSense ICM42688 做成可直接插杜邦线的 IMU 小板，含 I2C/SPI 双接口与中断输出"
@@ -46,8 +46,8 @@ Connect FSYNC to GND if not using VCC as ref
 
 ## 用途
 
-**待你补充** — 这块板是给什么项目用的？（姿态采集、机器人关节，还是单纯当个标准 IMU 模块）
+有机会再聊。
 
 ## 复盘
 
-**待你补充** — ICM42688 和 ICM20602/MPU6050 比有什么取舍、SPI 下能跑多高的 ODR、有没有实测噪声。
+有机会再聊。
