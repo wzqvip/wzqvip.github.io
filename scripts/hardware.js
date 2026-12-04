@@ -1,13 +1,18 @@
 /* global hexo */
 /**
- * 「硬件」板块（/hardware/）
+ * 「硬件杂谈」板块（/hardware/）
  * =============================================================================
- * 只要分类是「Hardware」的文章，就会出现在这个板块页的卡片网格里。
- * 用来放装机、硬件折腾这类内容（拆解类另有 /teardown/，脚本是 scripts/teardown.js）。
+ * 收录**两个分类**的文章：
+ *   · `Hardware`：装机、平台折腾（本文档的主要用途）
+ *   · `PCB`：本科期间做的板子（原 /pcb/ 作品集板块，2026-12-04 合并进来）
+ *
+ * 合并原因：读者角度看，「我装过哪些机器」和「我画过哪些板子」是同一类内容，
+ * 放在两张并列的板块页反而分散；合成一个「硬件杂谈」页面，按时间倒序排下来
+ * 正好是一部硬件折腾编年史。原 /pcb/ 的导航入口与 scripts/pcb.js 已移除。
  *
  * 和另外两个板块页的一致性 / 差异：
- *   · 卡片样式复用 .td-*（见 source/css/custom.css 第 2 节），三个板块同一套视觉
- *   · **不从首页剔除**（和 /pcb/ 一样）：装机文是博客的正常内容，读者该在首页看到
+ *   · 卡片样式复用 .td-*（见 source/css/custom.css 第 2 节），板块页同一套视觉
+ *   · **不从首页剔除**：这些是博客的正常内容，读者该在首页看到
  *   · **没有文章时也生成页面**，显示占位，避免导航栏出现 404
  *
  * ⚠️ 生成器造的页面默认没有 __page 标记，Fluid 的 comments.ejs 会因为
@@ -18,12 +23,13 @@
 
 'use strict';
 
-const HARDWARE_CATEGORY = 'Hardware';
+// 收录哪些分类（顺序不影响排序，排序统一按日期倒序）
+const SECTION_CATEGORIES = ['Hardware', 'PCB'];
 const SECTION_PATH = 'hardware/index.html';
 const SECTION_URL = '/hardware/';
 
 // ---------------------------------------------------------------------------
-// 小工具（与 teardown.js / pcb.js 同一套，改一边记得同步）
+// 小工具（与 teardown.js 同一套，改一边记得同步）
 // ---------------------------------------------------------------------------
 
 function toArray(q) {
@@ -36,7 +42,7 @@ function hasCategory(post, name) {
   return toArray(post.categories).some((c) => c && c.name === name);
 }
 
-const isHardware = (post) => hasCategory(post, HARDWARE_CATEGORY);
+const inSection = (post) => SECTION_CATEGORIES.some((name) => hasCategory(post, name));
 
 function escapeHtml(s) {
   return String(s == null ? '' : s)
@@ -78,7 +84,7 @@ hexo.extend.generator.register('hardware', function (locals) {
   const fmtDate = makeDateFormatter();
 
   const posts = toArray(locals.posts)
-    .filter(isHardware)
+    .filter(inSection)
     .sort((a, b) => b.date - a.date);
 
   const cards = posts.map((post) => {
@@ -110,17 +116,19 @@ hexo.extend.generator.register('hardware', function (locals) {
   }).join('');
 
   const intro = posts.length
-    ? `<p class="td-intro">装机、硬件改造这类内容：配置、成本和踩过的坑都记下来。共 ${posts.length} 篇。</p>`
+    ? `<p class="td-intro">硬件杂谈：从 2017 年第一个鞋盒开始装过的机器，`
+      + `以及本科（计算机）期间画的 PCB 板子。每篇都写清配置、成本和踩过的坑，`
+      + `共 ${posts.length} 篇。</p>`
     : '<p class="td-intro">硬件内容整理中。</p>';
 
   return {
     path: SECTION_PATH,
     layout: 'page',
     data: {
-      title: '硬件',
+      title: '硬件杂谈',
       content: intro + (cards ? `<div class="td-grid">${cards}</div>` : ''),
       comments: false,
-      __hardware: true,
+      __hardware: true,   // 保留旧标记，模板里若有引用不至于坏
       // 见文件头：不加这个，评论区会被强行注入
       __page: true,
     },

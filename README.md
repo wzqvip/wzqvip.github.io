@@ -500,7 +500,7 @@ npm run build        # 只编译，产物在 public/
 | --- | --- | --- |
 | `source/_posts/` | **文章 Markdown 和图片（日常就改这里）** | ✅ 随便改 |
 | `source/_drafts/` | 草稿，**不会发布**（本地 `npm run dev` 才能预览） | ✅ 随便改 |
-| `scripts/` | **Hexo 插件目录**（Hexo 会自动加载里面的 `.js`）：`teardown.js` 生成拆解板块，`pcb.js` 生成作品集板块，`hardware.js` 生成硬件板块，`home-intro.js` 往首页注入简介区 | ⚠️ 改前先读注释 |
+| `scripts/` | **Hexo 插件目录**（Hexo 会自动加载里面的 `.js`）：`teardown.js` 生成拆解板块，`hardware.js` 生成「硬件杂谈」板块（装机 + PCB 合并），`home-intro.js` 往首页注入简介区 | ⚠️ 改前先读注释 |
 | `_config.fluid.yml` → `home_intro` | 首页简介区的文案（不用改代码） | ✅ 随便改 |
 | `tools/` | 一次性工具（WordPress 迁移、封面挑选、`pcb-render.cjs` 把立创EDA 的 Gerber 渲染成 SVG 预览），**不参与构建** | ✅ 不用管 |
 | `source/css/custom.css` | 自定义样式：首页卡片与瀑布流 + 拆解板块网格 | ✅ 随便改 |
@@ -701,20 +701,27 @@ categories:
 > 「当前页面属于哪个作用域」，会给这些文章页悄悄改掉一部分主题特性的生效范围。
 > 用过滤器只改首页列表，没有副作用。
 
-### 「作品集」板块：`/pcb/`
+### 「硬件杂谈」板块：`/hardware/`
 
-PCB 设计作品（找工作给人看用）单独放在 <https://wzqvip.github.io/pcb/>，
-卡片网格，和拆解页是同一套视觉。规则同样只有一条：
-**文章归到 `PCB` 分类，就自动进这个板块。**
+装机记录 + PCB 设计作品合在一个板块里：<https://wzqvip.github.io/hardware/>，
+卡片网格，和拆解页是同一套视觉。规则只有一条：
+**文章归到 `Hardware` 或 `PCB` 分类，就自动进这个板块。**
 
 ```yaml
 categories:
-  - "PCB"
+  - "Hardware"   # 装机 / 平台折腾
+  # 或
+  - "PCB"        # 本科期间的板子
 ```
 
-和拆解页刻意不同的三点（`scripts/pcb.js` 顶部有注释）：
+> 原来有一个只收 `PCB` 的独立板块 `/pcb/`（`scripts/pcb.js`）。2026-12-04 合并进了
+> `/hardware/`：从读者角度看「装过哪些机器」和「画过哪些板子」是同一类内容，
+> 两张并列的板块页反而分散注意力，按时间倒序排在一起正好是一部硬件折腾编年史。
+> `/pcb/` 这个 URL 已经不存在，导航栏入口也换成了「硬件杂谈」。
 
-| | 拆解 `/teardown/` | 作品集 `/pcb/` |
+和拆解页刻意不同的三点（`scripts/hardware.js` 顶部有注释）：
+
+| | 拆解 `/teardown/` | 硬件杂谈 `/hardware/` |
 | --- | --- | --- |
 | 首页 | **移除**（数量多、对普通读者价值低） | **保留**（作品要曝光） |
 | 没有文章时 | 不生成页面 | 生成页面，显示「整理中」占位，避免 404 |
