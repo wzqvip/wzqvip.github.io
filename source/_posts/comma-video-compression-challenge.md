@@ -142,9 +142,7 @@ I want to be explicit about it because comma's [policy](https://github.com/comma
 
 ## About me
 
-I'm a PhD student at Ohio State in the **AIoT and ML Systems Lab**, working on efficient inference: scheduling batch video M-LLM inference under a compute budget, getting quantized VLM/VLA models to actually run on Jetson Orin and Thor, that kind of thing. Before grad school I was an embedded/IT engineer — PCBs, firmware, power budgets, and a lot of telemetry from boards that were never meant to be logged.
-
-I like problems where the unit of progress is a byte and you have to build the instrument before you can trust the number. This challenge was that, and even a negative result was worth a week.
+I'm a PhD student at Ohio State, and I like problems where the unit of progress is a byte and you have to build the instrument before you can trust the number. This challenge was that, and even a negative result was worth a week.
 
 **I'm looking for a Summer 2027 internship** in ML systems, inference optimization, or anything codec-shaped — compression, on-device deployment, evaluation infrastructure. I'm on an F-1 visa, so a summer internship goes through CPT.
 
