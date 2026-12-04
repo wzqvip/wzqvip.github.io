@@ -11,6 +11,10 @@ index_img: "/posts/pcb-flipper-rf-shield/rf-shield-3d.png"
 
 Flipper Zero 自带 Sub-GHz 用的是 CC1101，但功率和频段覆盖有限，也不能收发 2.4G。这块扩展板把常用的几种射频做到一张卡上。
 
+![](rf-shield-3d.png)
+
+![](hackrf-mini-3d.png)
+
 ## Hack RF Shield — 67.4 × 25.4 mm · 2 层
 
 ![](rf-shield-top.svg)

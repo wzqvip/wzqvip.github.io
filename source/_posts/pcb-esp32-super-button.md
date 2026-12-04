@@ -19,6 +19,8 @@ index_img: "/posts/pcb-esp32-super-button/board-3d.png"
 
 ![](board-bottom.svg)
 
+![](board-3d.png)
+
 ## 设计要点
 
 20mm 见方塞进 ESP32 模组 + 按键，还用了**四层**，说明中间两层是电源和地平面——这么小的板子上，回流路径比什么都重要。

@@ -13,6 +13,10 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/baseboard-3d.png"
 
 代码在 <https://github.com/wzqvip/EHS-Lab-Manage>（无盈利、非商用）。
 
+![](baseboard-3d.png)
+
+![](terminal-3d.png)
+
 ## 两块板
 
 **墨水屏底板（v1.1-dual）** — 72.4 × 49.8 mm · 2 层

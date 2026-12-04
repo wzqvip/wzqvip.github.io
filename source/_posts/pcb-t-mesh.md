@@ -11,6 +11,8 @@ index_img: "/posts/pcb-t-mesh/esp32s3-3d.png"
 
 一款主打**体积紧凑、极致易手焊、外设扩展丰富**的远距离低功耗 Mesh 自组网节点。硬件设计上参考并致敬了经典的开源项目 **washtastic**。
 
+![](esp32s3-3d.png)
+
 ## 设计主旨
 
 **全板 0603 及以上封装。** 电阻、电容、电感一律不用 0402 以下，拒绝反人类的细间距贴片。
@@ -23,25 +25,19 @@ index_img: "/posts/pcb-t-mesh/esp32s3-3d.png"
 
 **扩展性。** 背面丝印划出独立的 GPS 区域（ATGM336H-5N31 模组，不需要定位就不焊）；引出两路 I2C，外接温湿度、气压等传感器就能变成户外气象站；保留独立物理按键，没有手机也能唤醒和切换功能。
 
-## 我手上的两版板子
+## 这块板子（T-Meshatics，ESP32-S3 版）
 
-**IoT Device（nRF52832 早期版）** — 38.9 × 31.2 mm · 2 层
-
-![](nrf52832-top.svg)
-
-![](nrf52832-bottom.svg)
-
-丝印直接把引脚功能标全了：`VCC / VI / VSTO / VAC1 / PO.25 / PO.26 / DISC / DATA / nRF52832 / BT / VRECT / VAC2 / SCK / CTS / P1.00 / P1.01 / P1.02 / PO.02 / PO.04 / PO.06 / PO.08 / PO.10 / SWD`，右侧还有 `UART`。
-
-**T-Meshatics（ESP32-S3 版）** — 60 × 80 mm · 4 层
+60 × 80 mm · 4 层
 
 ![](esp32s3-top.svg)
 
+这是把上面那套设计放大后的版本：核心换成 **ESP32-S3-WROOM**，并补齐了 **GPS** 模块位、**OLED** 接口和 **PCF8563** RTC。
+
 ![](esp32s3-bottom.svg)
 
-更大的四层版本：核心换成 **ESP32-S3-WROOM**，加了 **GPS** 模块位、**OLED** 接口、**PCF8563** RTC，背面丝印 `T-Meshatics / Designed by Tacoin`，以及 `HW-689  RTC`、`T-Mesh 12V`。
+背面丝印 `T-Meshatics / Designed by Tacoin`，以及 `HW-689  RTC`、`T-Mesh 12V`；供电入口标了 `7-20V` 输入、`Po -> DC` 转换、`12+`，还有 `CAUTION HOT` 的发热提示。
 
-丝印上还标了供电入口（`7-20V` 输入、`Po -> DC` 转换、`12+`），以及 `CAUTION HOT` 的发热提示。
+> 注：另一块标着 `IoT Device / nRF52832` 的板子不是这个项目的，它属于[低功耗物联网课程作业](/posts/pcb-low-power-iot-coursework/)的「05 负载设备」——已按工程里的文档名归位。
 
 ## 为什么从 nRF52 换到 ESP32-S3
 
