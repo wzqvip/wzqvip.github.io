@@ -457,13 +457,35 @@
    .markdown-body，不影响板块页封面、也不影响拆解页的位图。
    ========================================================================== */
 
-.markdown-body img[src$=".svg"] {
+/* 正文里的板子渲染图（2D SVG + 3D PNG）统一处理。
+   起因有两个：
+     1) pcb-stackup 导出的 SVG 带物理尺寸（width="20mm"），浏览器只画 76 px，
+        板子在正文里缩成一张邮票 —— 必须撑满一栏；
+     2) 板子长宽比差得很多（20×20 的方板 vs 64×25 的长条）。都按栏宽等比缩放的话，
+        方板有 700 px 高，长条板只剩一条边，视觉尺寸差得离谱。
+   所以：默认撑满栏宽并给一个高度上限；宽屏上再允许左右各外扩 60 px，
+   让长条板也能画到看得清的尺寸。 */
+
+.markdown-body img[src$=".svg"],
+.markdown-body img[src$="-3d.png"] {
+  display: block;
   width: 100%;
   height: auto;
   max-width: 720px;
-  display: block;
+  max-height: 540px;
   margin-left: auto;
   margin-right: auto;
+}
+
+@media (min-width: 1080px) {
+  .markdown-body img[src$=".svg"],
+  .markdown-body img[src$="-3d.png"] {
+    width: calc(100% + 120px);
+    max-width: min(880px, calc(100vw - 120px));
+    max-height: 560px;
+    margin-left: -60px;
+    margin-right: -60px;
+  }
 }
 
 /* ==========================================================================
