@@ -4,7 +4,7 @@ date: 2026-12-03 23:18:03
 categories:
   - "PCB"
 description: "20×20mm 四层小板：ESP32-C3 模组 + 一颗大按键，丝印 esp32-super-button"
-index_img: "/posts/pcb-esp32-super-button/board-3d.png"
+index_img: "/posts/pcb-esp32-super-button/modules-480x354.jpg"
 ---
 
 # esp32-super-button
