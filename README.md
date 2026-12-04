@@ -500,7 +500,7 @@ npm run build        # 只编译，产物在 public/
 | --- | --- | --- |
 | `source/_posts/` | **文章 Markdown 和图片（日常就改这里）** | ✅ 随便改 |
 | `source/_drafts/` | 草稿，**不会发布**（本地 `npm run dev` 才能预览） | ✅ 随便改 |
-| `scripts/` | **Hexo 插件目录**（Hexo 会自动加载里面的 `.js`）：`teardown.js` 生成拆解板块，`pcb.js` 生成作品集板块，`home-intro.js` 往首页注入简介区 | ⚠️ 改前先读注释 |
+| `scripts/` | **Hexo 插件目录**（Hexo 会自动加载里面的 `.js`）：`teardown.js` 生成拆解板块，`pcb.js` 生成作品集板块，`hardware.js` 生成硬件板块，`home-intro.js` 往首页注入简介区 | ⚠️ 改前先读注释 |
 | `_config.fluid.yml` → `home_intro` | 首页简介区的文案（不用改代码） | ✅ 随便改 |
 | `tools/` | 一次性工具（WordPress 迁移、封面挑选、`pcb-render.cjs` 把立创EDA 的 Gerber 渲染成 SVG 预览），**不参与构建** | ✅ 不用管 |
 | `source/css/custom.css` | 自定义样式：首页卡片与瀑布流 + 拆解板块网格 | ✅ 随便改 |

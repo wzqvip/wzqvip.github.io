@@ -35,6 +35,7 @@ navbar:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
     - { name: "作品集", link: "/pcb/", icon: "iconfont icon-briefcase" }
     - { name: "拆解", link: "/teardown/", icon: "iconfont icon-eye" }
+    - { name: "硬件", link: "/hardware/", icon: "iconfont icon-plan" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
     - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
     - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
