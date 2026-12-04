@@ -1,6 +1,6 @@
 ---
 title: "[PCB] EHS 实验室气瓶管理系统"
-date: 2026-12-03 23:15:19
+date: 2022-02-05 18:00:00
 categories:
   - "PCB"
 description: "上科大 EHS 气瓶管理：Zigbee 组网 + 低功耗墨水屏的两板方案，底板 71×38mm、终端主板 91×46mm"
@@ -12,6 +12,8 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 上海科技大学 EHS 的气瓶管理系统，用 **Zigbee 组网 + 低功耗墨水屏** 做分布式监测：每个气瓶节点上报状态，汇总屏和终端负责显示和管理。
 
 代码在 <https://github.com/wzqvip/EHS-Lab-Manage>（无盈利、非商用）。
+
+> 工程周期 **2022-02-05 → 2024-10-15** —— 时间取自GitHub 仓库 wzqvip/EHS-Lab-Manage 的 53 个 commit。
 
 ![](baseboard-3d.png)
 

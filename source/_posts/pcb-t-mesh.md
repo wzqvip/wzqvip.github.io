@@ -1,6 +1,6 @@
 ---
 title: "[PCB] T-Mesh：紧凑型自组网节点"
-date: 2026-12-03 23:21:41
+date: 2026-06-27 12:00:00
 categories:
   - "PCB"
 description: "SimpleMesh —— 全 0603、整板 7 个贴片元件、拿把烙铁就能盲焊的远程低功耗 Mesh 节点"
@@ -10,6 +10,8 @@ index_img: "/posts/pcb-t-mesh/esp32s3-3d.png"
 # T-Mesh / SimpleMesh
 
 一款主打**体积紧凑、极致易手焊、外设扩展丰富**的远距离低功耗 Mesh 自组网节点。硬件设计上参考并致敬了经典的开源项目 **washtastic**。
+
+> 工程周期 **2026-06-27 → 2026-10-14** —— 时间取自立创EDA 工程文件内的文档时间戳（T-mesh 工程；工程说明里也写了 2026-06-27 rev.B）。
 
 ![](esp32s3-3d.png)
 

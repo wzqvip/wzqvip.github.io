@@ -1,6 +1,6 @@
 ---
 title: "[PCB] esp32-super-button（20mm 四层按键板）"
-date: 2026-12-03 23:18:03
+date: 2025-05-17 12:00:00
 categories:
   - "PCB"
 description: "20×20mm 四层小板：ESP32-C3 模组 + 一颗大按键，丝印 esp32-super-button"
@@ -18,6 +18,8 @@ index_img: "/posts/pcb-esp32-super-button/modules-480x354.jpg"
 ![](board-top.svg)
 
 ![](board-bottom.svg)
+
+> 工程周期 **2025-05-17 → 2025-05-18** —— 时间取自立创EDA 工程文件内的文档时间戳（esp32-c3-mini-button）。
 
 ![](board-3d.png)
 

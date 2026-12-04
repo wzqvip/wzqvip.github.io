@@ -1,6 +1,6 @@
 ---
 title: "[PCB] Flipper Zero 的 RF 扩展板"
-date: 2026-12-03 23:22:43
+date: 2024-07-02 20:00:00
 categories:
   - "PCB"
 description: "把 CC1101、NRF24L01 和 433/868/915 三频段塞进一块 Flipper 扩展板：ALL IN ONE"
@@ -10,6 +10,8 @@ index_img: "/posts/pcb-flipper-rf-shield/on-flipper-480x340.jpg"
 # Flipper Zero 的 RF 扩展板
 
 Flipper Zero 自带 Sub-GHz 用的是 CC1101，但功率和频段覆盖有限，也不能收发 2.4G。这块扩展板把常用的几种射频做到一张卡上。
+
+> 工程周期 **2024-07-02 → 2024-08-27** —— 时间取自立创EDA 工程文件内的文档时间戳（Flipper-RF-3in1、Flipper0-RF 两个工程）。
 
 ![](rf-shield-3d.png)
 
