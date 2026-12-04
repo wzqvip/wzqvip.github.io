@@ -1,0 +1,28 @@
+---
+title: "[PCB] esp32-super-button（20mm 四层按键板）"
+date: 2026-12-03 23:18:03
+categories:
+  - "PCB"
+description: "20×20mm 四层小板：ESP32-C3 模组 + 一颗大按键，丝印 esp32-super-button"
+index_img: "/posts/pcb-esp32-super-button/board-top.svg"
+---
+
+# esp32-super-button
+
+一块 **20 × 20 mm 的四层板**，丝印上直接写着 `esp32-super-button`。核心是 **ESP32 模组**（板中央那片带散热焊盘的模组位），正面一颗大尺寸按键，两侧引出两排半孔/焊盘。
+
+![](board-top.svg)
+
+![](board-bottom.svg)
+
+## 设计要点
+
+20mm 见方塞进 ESP32 模组 + 按键，还用了**四层**，说明中间两层是电源和地平面——这么小的板子上，回流路径比什么都重要。
+
+## 用途
+
+**待你补充** — 这是什么场景用的按键？（可穿戴、桌面小玩具、还是某个设备的遥控）为什么选四层而不是两层？
+
+## 复盘
+
+**待你补充** — 焊接难度、模组的 RF 净空怎么处理的、有没有实测待机电流。
