@@ -26,9 +26,15 @@ navbar:
   # 留空则用 _config.yml 里的 title
   blog_title: "塔可随记"
 
+  # 图标类名必须真实存在，否则那一格是空的（不报错，很隐蔽）。
+  # 可用类名来自主题加载的两个 iconfont：
+  #   //at.alicdn.com/t/c/font_1736178_k526ubmyhba.css  （品牌图标、briefcase、books…）
+  #   //at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css  （home/archive/category/tags/user/articles…）
+  # 注意 icon-cube-fill 并不存在（之前「拆解」那格一直是空白），已换成 icon-eye。
   menu:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
-    - { name: "拆解", link: "/teardown/", icon: "iconfont icon-cube-fill" }
+    - { name: "作品集", link: "/pcb/", icon: "iconfont icon-briefcase" }
+    - { name: "拆解", link: "/teardown/", icon: "iconfont icon-eye" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
     - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
     - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }

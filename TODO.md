@@ -193,9 +193,19 @@
       字段覆盖现有全部 front-matter（标题/时间/更新/分类单选/标签多选/摘要/封面图/正文），
       分类与标签的可选项已按站内实际数据填全（9 分类 / 51 标签）。
       与 WordPress 的区别：后台只编辑内容，构建发布仍走 GitHub Actions
+- [x] **「作品集」板块 `/pcb/`**（2026-12-03）：新增 `PCB` 分类 + `scripts/pcb.js`
+      + 导航栏入口（icon-briefcase）。和拆解页共用 `.td-*` 卡片样式；
+      首页**不剔除** PCB 文章（作品要曝光）；没有文章时也生成页面显示「整理中」占位。
+      顺手修掉两个坑：① 生成器页面会被强行注入评论区（补 `__page: true` 才让
+      `comments: false` 生效，拆解页同步修了）；② 「拆解」用的 `icon-cube-fill`
+      在两个 iconfont 里都不存在，一直是空白，已换成 `icon-eye`
 
 ### 待办
 
+- [ ] **PCB 作品集待补内容**：脚手架已就绪，等第一块板的 Gerber。
+      导出清单：Gerber（制造 → 生成PCB制板文件，zip 自带钻孔）、原理图 PDF、
+      BOM CSV、3D 预览截图；源工程 `.epro` 是否公开由本人决定。
+      另外打算单独开 `wzqvip/pcb-designs` 仓库放源文件和 Gerber
 - [ ] **手动启用 Pages CMS（只有第一次需要，需浏览器登录）**：
       打开 <https://app.pagescms.org> → GitHub 登录 → 安装它的 GitHub App
       → 只授权本仓库 → 选中仓库即可看到三个栏目
@@ -276,6 +286,9 @@
 | 2026-09-28 | 核查到两处过期信息（未改动，留给本人确认）：① `_config.fluid.yml` 的 `about.intro` 仍写「在读大学生 / 嵌入式开发工程师」，与实际情况（博士在读）不符；② GitHub 个人主页的博客链接指向 `https://blog.tacoin.site`，该域名 CNAME 到 GitHub Pages 但**只有 HTTP 能开、HTTPS 报证书错误**（Pages 里没配自定义域名） |
 | 2026-11-29 | **修好旧域名**：当时状态更糟了——`blog.tacoin.site` 因记录是灰云、GitHub 又改成对未配置自定义域名的 Host 直接 404，HTTP/HTTPS 全挂（`SEC_E_WRONG_PRINCIPAL`），裸域 521、www 超时。在 Cloudflare 边缘加 Single Redirect 规则：`blog.tacoin.site` + `tacoin.site` + `www.tacoin.site` → 301 → `https://wzqvip.github.io` + 原路径，保留查询串。同时把 `blog` / `www` 两条 CNAME 改为橙云（Redirect 规则只在被代理的流量上生效）。**只动了 2 条 CNAME**，MX（Cloudflare 邮件路由）、DMARC/DKIM/SPF、`_acme-challenge`、google-site-verification、以及 ha/cp/rd/syno/photo/rec/pvehome/firefox/mc/fn 等子域一律未碰。验收 7 个用例全绿 |
 | 2026-12-01 | 新增拆解文 `td-nvidia-jetson-agx-thor-dev-kit-teardown`（8 张图：1600px 原图 + 480px 缩略图，共约 4.4 MB），沿用 TD 系列的「缩略图链原图 + 正文只写文件名」写法，文章时间用拆解当天（2025-11-20 23:55，北京时间）。`.pages.yml` 补 `NVIDIA` / `Jetson` 两个标签（51 → 53 项），拆解页卡片 6 → 7 |
+| 2026-12-03 | 新增「作品集」板块 `/pcb/`：`PCB` 分类（`.pages.yml` posts/drafts 两份同步）、`scripts/pcb.js`、导航栏入口。验证过 PCB 文章会进 `/pcb/` 且**保留在首页**，拆解页 7 张卡片不受影响；无文章时 `/pcb/` 显示占位不 404 |
+| 2026-12-03 | 修掉两个既有小 bug：① 生成器页面（`/teardown/` `/pcb/`）底部被强行注入 giscus 评论区 —— Fluid 判断「非 post 非 page 就注入」，补 `__page: true` 后 `comments: false` 才生效；② 「拆解」菜单的 `icon-cube-fill` 在主题加载的两个 alicdn iconfont 里都不存在，图标一直空白，换成 `icon-eye`，并把可用类名来源写进 `_config.fluid.yml` 注释 |
+| 2026-12-03 | 验证嘉立创EDA 的 Gerber 渲染链路可用：`pcb-stackup` 直接吃原名（`Gerber_TopLayer.GTL` / `Gerber_BoardOutline.GKO` / `Drill_PTH_Through.DRL`），无需改名；只取 9 个层，跳过 `Drill_PTH_Through_Via`（嘉立创专用，与钻孔重复）/`GTA`/`GBA`/`GME`/`GDL`/`GTP`/`GBP` |
 
 ---
 

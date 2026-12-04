@@ -152,6 +152,10 @@ hexo.extend.generator.register('teardown', function (locals) {
       comments: false,
       // 给 Fluid 的 page 模板用；不设 subtitle 时横幅会显示 title
       __teardown: true,
+      // 关键：生成器造的页面默认没有 __page 标记，Fluid 的 comments.ejs 会
+      // 因为「既不是 post 也不是 page」而**强行注入评论区**，把 comments: false 架空。
+      // 标上 __page 后 is_page() 为真，comments: false 才真正生效。
+      __page: true,
     },
   };
 });
