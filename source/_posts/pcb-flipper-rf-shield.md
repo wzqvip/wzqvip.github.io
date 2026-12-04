@@ -38,7 +38,7 @@ Flipper Zero 自带 Sub-GHz 用的是 CC1101，但功率和频段覆盖有限，
 
 ![](hackrf-mini-bottom.svg)
 
-另一块更小的射频板，丝印 `HackRF` + `JLCJLCJLC`，背面是整片地铜和两排引出焊盘。（这部分有机会再聊）
+另一块更小的射频板，丝印 `HackRF` + `JLCJLCJLC`，背面是整片地铜和两排引出焊盘。（这部分To be continued.）
 
 ## 实物
 
@@ -52,8 +52,8 @@ Flipper Zero 自带 Sub-GHz 用的是 CC1101，但功率和频段覆盖有限，
 
 ## 设计要点
 
-有机会再聊。
+To be continued.。
 
 ## 复盘
 
-有机会再聊。
+To be continued.。

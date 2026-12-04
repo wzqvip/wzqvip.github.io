@@ -46,8 +46,8 @@ Connect FSYNC to GND if not using VCC as ref
 
 ## 用途
 
-有机会再聊。
+To be continued.。
 
 ## 复盘
 
-有机会再聊。
+To be continued.。

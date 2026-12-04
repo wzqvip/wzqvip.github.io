@@ -6,7 +6,6 @@ categories:
 description: "2025 年 6 月收了一张 AMD Radeon Instinct MI50 32G 跑 QwQ-32B，后来换 1080；MI50 打了风扇罩塞进显卡坞接 Framework 13"
 index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 ---
-
 # MI50 32G
 
 2025 年 6 月 8 日收了一张 **AMD Radeon Instinct MI50 32G**。目的很单纯：在本地跑 **QwQ-32B**。
@@ -47,8 +46,8 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 
 这套后来换成了 **GTX 1080**，多卡之间加了桥接。
 
-![一批卡](05-bigbox-480x640.jpg)
-![开箱](06-unbox-480x640.jpg)
+![服务器本体](05-bigbox-480x640.jpg)
+![显卡](06-unbox-480x640.jpg)
 
 ![八张卡装进机架](07-gtx-rack-480x360.jpg)
 ![从上面看](08-gtx-top-480x360.jpg)
@@ -59,7 +58,7 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 
 卡与卡之间用 ASUS 的 **SLI HB 桥**连起来（消费级卡上是 SLI，专业卡才叫 NVLink）。
 
-换的原因有机会再聊。
+换的原因To be continued.。
 
 ## MI50 没闲着：打印风扇罩 + 显卡坞
 
@@ -81,4 +80,4 @@ MI50 从机架上下来之后没有吃灰——它的最大问题是**没有风�
 - 被动散热卡改主动散热，最省事的办法就是打印一个导风罩 + 一把小风扇
 - 显卡坞 + 笔记本是个被低估的组合：算力可以随时接、随时拔，主机不用为了显卡配一套新平台
 
-至于它跑了多久、功耗多少、后来为什么换掉——有机会再聊。
+至于它跑了多久、功耗多少、后来为什么换掉——To be continued.。

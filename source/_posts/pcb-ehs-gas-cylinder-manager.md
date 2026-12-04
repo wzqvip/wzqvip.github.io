@@ -46,7 +46,7 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 
 ## 为什么这么设计
 
-有机会再聊。
+To be continued.。
 
 ## 实物
 
@@ -54,8 +54,8 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 
 终端主板装好之后：中间那块蓝色的是插上去的 Arduino Nano 核心板，右侧是 Ebyte `E18-MS1PCU` Zigbee 模块，左边是 CH340C 的 USB-C。板子用尼龙柱架起来，底下还留着屏幕接口。
 
-测试记录 （这部分有机会再聊）
+测试记录 （这部分To be continued.）
 
 ## 复盘
 
-有机会再聊。
+To be continued.。

@@ -6,7 +6,6 @@ categories:
 description: "20×20mm 四层小板：ESP32-C3 模组 + 一颗大按键，丝印 esp32-super-button"
 index_img: "/posts/pcb-esp32-super-button/modules-480x354.jpg"
 ---
-
 # esp32-super-button
 
 一块 **20 × 20 mm 的四层板**，丝印上直接写着 `esp32-super-button`。核心是 **ESP32 模组**（板中央那片带散热焊盘的模组位），正面一颗大尺寸按键，两侧引出两排半孔/焊盘。
@@ -29,8 +28,8 @@ index_img: "/posts/pcb-esp32-super-button/modules-480x354.jpg"
 
 ## 用途
 
-有机会再聊。
+这个是做的低功耗的电路，外接纽扣电池或者动能收集供电，按下按钮后激活esp32，esp32广播或执行完任务后自动切断电路。 因为大大的按钮和小小的PCB反差很好玩。 渲染图挂了要修一下。
 
 ## 复盘
 
-有机会再聊。
+To be continued.。

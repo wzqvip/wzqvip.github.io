@@ -35,7 +35,7 @@ index_img: "/posts/pcb-ads1298-acquisition-board/mini-front-480x379.jpg"
 
 背面是 **30 pin FPC 座**（接前端电极或传感器排线）、一颗丝印 `CP4203` 的芯片，和一个带屏蔽壳的模块。丝印上的 `755978A_Y60 / 230303` 是**嘉立创客编号 + 年月**，不是板子序列号——JLC 会把客编打在丝印上。
 
-**6 层**：这块板子中间要有完整的地平面和电源平面，模拟前端（ADS1298 那侧）和 ESP32 的射频不能互相污染。（这部分有机会再聊）
+**6 层**：这块板子中间要有完整的地平面和电源平面，模拟前端（ADS1298 那侧）和 ESP32 的射频不能互相污染。（这部分To be continued.）
 
 ## debug 小板
 
@@ -64,12 +64,12 @@ IMU       ← 惯性传感器（P17 引出 SDA/SCL/GND/1V8/3V3）
 
 ## 为什么做 dev kit
 
-有机会再聊。
+To be continued.。
 
 ## 实测
 
-有机会再聊。
+To be continued.。
 
 ## 复盘
 
-有机会再聊。
+To be continued.。
