@@ -20,11 +20,11 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 - 没有视频输出
 - ROCm 支持要挑版本和内核
 
-![MI50 裸卡](01-card-480x360.jpg)
+[![](01-card-480x360.jpg)](01-card.jpg)
 
 单槽厚度，整块铝制均热板加鳍片，没有风扇。官方设计是插在服务器风道里，靠机箱风扇吹过去。
 
-![放在显卡坞上](02-dock-480x360.jpg)
+[![](02-dock-480x360.jpg)](02-dock.jpg)
 
 后来它就去显卡坞里了（下面说）。
 
@@ -32,11 +32,11 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 
 先插进机架服务器里试。
 
-![装进机架](03-rack-480x360.jpg)
+[![](03-rack-480x360.jpg)](03-rack.jpg)
 
 绿色主板、五条 PCIe、右边一排 40 mm 高转速风扇——典型的服务器底子。MI50 就插在最上面那条槽上。
 
-![配环境](04-rocm-480x360.jpg)
+[![](04-rocm-480x360.jpg)](04-rocm.jpg)
 
 在旁边用 MacBook 连上去折腾环境：驱动、ROCm、以及后端编译（终端里滚的是编译日志，`.hip` 那部分）。
 
@@ -46,15 +46,15 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 
 这套后来换成了 **GTX 1080**，多卡之间加了桥接。
 
-![服务器本体](05-bigbox-480x640.jpg)
-![显卡](06-unbox-480x640.jpg)
+[![](05-bigbox-480x640.jpg)](05-bigbox.jpg)
+[![](06-unbox-480x640.jpg)](06-unbox.jpg)
 
-![八张卡装进机架](07-gtx-rack-480x360.jpg)
-![从上面看](08-gtx-top-480x360.jpg)
+[![](07-gtx-rack-480x360.jpg)](07-gtx-rack.jpg)
+[![](08-gtx-top-480x360.jpg)](08-gtx-top.jpg)
 
 八张卡竖着排在机架里，每张一根 8 pin 供电，走线用黄黑线整了一把。
 
-![桥接](09-sli-480x360.jpg)
+[![](09-sli-480x360.jpg)](09-sli.jpg)
 
 卡与卡之间用 ASUS 的 **SLI HB 桥**连起来（消费级卡上是 SLI，专业卡才叫 NVLink）。
 
@@ -64,13 +64,13 @@ index_img: "/posts/mi50-32g-llm/10-shroud.jpg"
 
 MI50 从机架上下来之后没有吃灰——它的最大问题是**没有风扇**，那就自己打印一个。
 
-![打印的风扇罩](10-shroud-480x360.jpg)
+[![](10-shroud-480x360.jpg)](10-shroud.jpg)
 
 3D 打印的导风罩，前面塞一把红色小风扇，正对着均热板吹。下面串了一个数码管电压电流表，用来盯着这卡的功耗。
 
 然后整张卡插进**显卡坞**，接 **Framework Laptop 13** 用——笔记本一根雷雳线，就多出来 32 GB 显存。
 
-![打印外壳](11-enclosure-480x360.jpg)
+[![](11-enclosure-480x360.jpg)](11-enclosure.jpg)
 
 后来又给它做了个完整的外壳，红色的大字 `RADEON` 是把字嵌进去打的。
 

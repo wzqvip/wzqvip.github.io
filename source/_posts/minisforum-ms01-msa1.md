@@ -15,7 +15,7 @@ index_img: "/posts/minisforum-ms01-msa1/01-pair.jpg"
 
 分工是：**一台日用，一台当 NAS / AIO**。
 
-![两台叠在一起](01-pair-480x360.jpg)
+[![](01-pair-480x360.jpg)](01-pair.jpg)
 
 两台的外形几乎一模一样，正面都是一颗电源键、一个耳麦孔和三个 USB-A。
 
@@ -33,11 +33,11 @@ index_img: "/posts/minisforum-ms01-msa1/01-pair.jpg"
 
 **MS-A1 —— 日用。** AMD AM5 的桌面平台，**CPU 可换**，四个 M.2，双 2.5G 网口，还有 **OCuLink**——需要显卡的时候直接外接。 当时选择7800G带USB4.
 
-![后面板对比](03-ioports-480x336.jpg)
+[![](03-ioports-480x336.jpg)](03-ioports.jpg)
 
 上面的机器是光口那台，两个 SFP+ 笼子很明显；下面是电口那台。两边都是 19V DC 供电，一台标 19V⎓9.47A（约 180 W），一台 19V⎓12.63A（约 240 W）。
 
-![两台的身份](02-stickers-480x372.jpg)
+[![](02-stickers-480x372.jpg)](02-stickers.jpg)
 
 侧面的贴纸：一台是 **Ryzen 7 PRO + Radeon**，一台是 **Core i9 + GeForce RTX**。两台侧板上都贴了miku的贴纸。
 
@@ -45,15 +45,15 @@ index_img: "/posts/minisforum-ms01-msa1/01-pair.jpg"
 
 这台最有意思的地方是**CPU 做成了一块可更换的模块**。
 
-![MS-A1 的盒子](04-msa1-box-480x360.jpg)
+[![](04-msa1-box-480x360.jpg)](04-msa1-box.jpg)
 
 盒子上印的卖点很直白：AM5 插槽、可换 CPU、OCuLink 外接显卡、4× M.2、双 2.5G、WiFi 6E。
 
-![可换 CPU 模块](05-cpu-module-480x640.jpg)
+[![](05-cpu-module-480x640.jpg)](05-cpu-module.jpg)
 
 拆出来就是这一块：CPU 座、散热器安装孔、以及插到主板上的金手指都在同一块板子上。想换平台，换这块就行，不用换整机。
 
-![机器内部](06-inside-480x640.jpg)
+[![](06-inside-480x640.jpg)](06-inside.jpg)
 
 打开之后内部布局也挺规整：双涡轮风扇。
 
@@ -61,21 +61,21 @@ index_img: "/posts/minisforum-ms01-msa1/01-pair.jpg"
 
 MS-A1 的另一个用法是接显卡坞。走的是 **OCuLink**（PCIe 直出），比雷雳转接的损耗小、也更便宜。
 
-![EVGA 2080Ti + 显卡坞](08-egpu-480x360.jpg)
+[![](08-egpu-480x360.jpg)](08-egpu.jpg)
 
 显卡坞是铭凡自家的，卡是 **EVGA 的 2080 Ti**，外面半透明的壳，非常好看。
 
-![接好之后的样子](10-egpu-full-480x360.jpg)
+[![](10-egpu-full-480x360.jpg)](10-egpu-full.jpg)
 
 接完整套是这样：显卡坞在左，2080 Ti 插在上面；后面那个是给显卡供电的 **ATX 电源**（显卡坞本身不供显卡的电）；右边立着的就是 MS-A1，垫在打印的橙色支架上。显卡的风扇和壳上的灯都是亮的。
 
-![热成像](11-egpu-thermal-480x360.jpg)
+[![](11-egpu-thermal-480x360.jpg)](11-egpu-thermal.jpg)
 
 顺手拿热成像看了一眼，画面里最热点 **69 ℃**（左上角 `Cal 55.0℃` 是热像仪自己的校准温度，不是显卡温度）。
 
 ## 上桌
 
-![桌面](09-desk-480x360.jpg)
+[![](09-desk-480x360.jpg)](09-desk.jpg)
 
 最后两台都上了桌：下面垫的是打印的支架（一蓝一橙），一左一右立着。右边那个白色蜂窝纹的是Mac Mini M4，再往右是雷雳扩展坞。
 

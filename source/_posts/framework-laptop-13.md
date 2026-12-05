@@ -12,7 +12,7 @@ index_img: "/posts/framework-laptop-13/01-cover.jpg"
 
 然后换成了 **Framework Laptop 13**。这台是我用过的笔记本里，**最喜欢缺差强人意**的一台。
 
-![银色机身](01-cover-480x360.jpg)
+[![](01-cover-480x360.jpg)](01-cover.jpg)
 
 说个彩蛋：机身右下角那个 **IBM ThinkPad** 标是自己贴的，致敬上一台。
 
@@ -24,25 +24,25 @@ index_img: "/posts/framework-laptop-13/01-cover.jpg"
 
 **可维修性拉满。** 整机拆开就是一块主板、一块电池、一根散热管——屏幕、键盘、主板全都能单独换。
 
-![键盘](02-keyboard-480x640.jpg)
+[![](02-keyboard-480x640.jpg)](02-keyboard.jpg)
 
 键盘是**注音 + 英文双刻**的版本。Framework 的键盘布局是可以自己选的，就选了这款——感觉很酷，虽然我完全不会用。
 
-![扩展卡槽](03-expansion-480x360.jpg)
+[![](03-expansion-480x360.jpg)](03-expansion.jpg)
 
 底部这些方孔就是扩展卡槽，旁边那个小拨片是一个**按钮**，按下去把扩展卡弹出来。
 
-![USB-C 扩展卡](04-cards-480x360.jpg)
+[![](04-cards-480x360.jpg)](04-cards.jpg)
 
 USB-C 扩展卡长这样。
 
-![刚到手的样子](05-inside-480x640.jpg)
+[![](05-inside-480x640.jpg)](05-inside.jpg)
 
 这张是**刚到手**的样子：机器是半散件发过来的，上面盖着一层透明罩，旁边那个盒子是 `Input Cover Kit`——**还得自己拼**。
 
 组装过程其实很愉快：把键盘面、屏幕、主板合到一起，全程就是拧螺丝。每个部件旁边都有二维码可以查型号和文档，模块边界画得很清楚。
 
-![和 T480 对比](06-compare-480x360.jpg)
+[![](06-compare-480x360.jpg)](06-compare.jpg)
 
 左边是 T480 的底盖，右边是 Framework。两台机器的拆解难度完全不是一个时代——T480 要拆键盘得先拆底盖、再拆一堆卡扣，Framework 五颗螺丝就开了。
 
@@ -50,7 +50,7 @@ USB-C 扩展卡长这样。
 
 **散热不够。** 这是最大的问题，也是最没法忍的一条。i5-1340P 在这套模具里被压得很死：
 
-![散热限制](07-throttle-480x360.jpg)
+[![](07-throttle-480x360.jpg)](07-throttle.jpg)
 
 ThrottleStop 的 `Limit Reasons` 里 **CORE / GPU / RING 全部亮黄（THERMAL）**，PROCHOT 100 ℃，核心温度常年 66–75 ℃。也就是说这颗 U 大部分时间都在**撞温度墙**，性能根本放不开。
 
@@ -82,7 +82,7 @@ ThrottleStop 的 `Limit Reasons` 里 **CORE / GPU / RING 全部亮黄（THERMAL�
 
 对我来说这就是「非常梦中情机」了。
 
-![两代同框](08-two-480x360.jpg)
+[![](08-two-480x360.jpg)](08-two.jpg)
 
 左边是 Framework（银色那台），右边是陪我很久的 T480。
 

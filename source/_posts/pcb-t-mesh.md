@@ -38,11 +38,11 @@ index_img: "/posts/pcb-t-mesh/station-running.jpg"
 
 60 × 80 mm · 4 层。这一版不是「更大一点的节点」，而是换了个定位——**它是一台站点（Station）**，挂在背包侧面、或者固定在车上，长期在线。
 
-![组装好的站点](station-running-480x322.jpg)
+[![](station-running-480x322.jpg)](station-running.jpg)
 
 板子上串了两个在线电流表：左边是进来的 12V，右边是板子自己的功耗。**待机（在收包、屏幕不亮、GPS 未锁定）整板约 78 mW**——4.56 V 下 17.2 mA。
 
-![OLED 状态屏](station-oled-480x450.jpg)
+[![](station-oled-480x450.jpg)](station-oled.jpg)
 
 默认界面显示 BLE MAC 后缀、角色、区域与预设、工作频率、信道占用率。
 
@@ -95,7 +95,7 @@ index_img: "/posts/pcb-t-mesh/station-running.jpg"
 - 射频：E22 模块（邮票孔）+ SMA 天线座
 - 传感器全部插座式：GPS（ATGM336H 5N）、六轴（GY-BMI160）、气压（GY-BMP280）、RTC（PCF8563）、0.96 寸 OLED
 
-![外壳内部](station-inside-424x480.jpg)
+[![](station-inside-424x480.jpg)](station-inside.jpg)
 
 左边是带 SMA 馈线的 E22 射频模块，右边是 MP2482 降压级（那颗 4.7 µH 电感），下面是挂在 I²C 上的 BMI160 和带后备电池的 PCF8563。
 
