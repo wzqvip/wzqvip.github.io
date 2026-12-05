@@ -1,0 +1,1035 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="I tried to compress dashcam video by storing geometry instead of pixels. It lost to the leaderboard&#39;s encoder — but the byte breakdown I measured along the way is worth knowing.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="764 Bytes per Pixel: Notes from the comma Video Compression Challenge">
+<meta property="og:url" content="https://wzqvip.github.io/posts/comma-video-compression-challenge/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="I tried to compress dashcam video by storing geometry instead of pixels. It lost to the leaderboard&#39;s encoder — but the byte breakdown I measured along the way is worth knowing.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wzqvip.github.io/posts/comma-video-compression-challenge/bit-budget.png">
+<meta property="article:published_time" content="2026-12-04T05:30:00.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="internship">
+<meta property="article:tag" content="machine-learning">
+<meta property="article:tag" content="video-compression">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wzqvip.github.io/posts/comma-video-compression-challenge/bit-budget.png">
+  
+  
+  
+  <title>764 Bytes per Pixel: Notes from the comma Video Compression Challenge - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="764 Bytes per Pixel: Notes from the comma Video Compression Challenge"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-04 13:30" pubdate>
+          2026年12月4日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          78 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">764 Bytes per Pixel: Notes from the comma Video Compression Challenge</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>I spent a week trying to beat the top of <a target="_blank" rel="noopener" href="https://github.com/commaai/comma_video_compression_challenge">comma.ai&#39;s video compression challenge</a>. I didn&#39;t. What I got instead was one number I think every entrant should know before writing a line of code, a dead idea that I can now prove is dead, and a measurement rig precise enough to tell a 0.3% gain apart from noise — which is how I found out my idea <em>was</em> noise.</p>
+<p>I&#39;m a PhD student in Computer Science and Engineering at Ohio State, and I&#39;m <strong>looking for a Summer 2027 internship</strong>. That&#39;s the reason this is going on the blog instead of into a notes folder.</p>
+<span id="more"></span>
+
+<h2 id="The-game"><a href="#The-game" class="headerlink" title="The game"></a>The game</h2><p>One minute of dashcam video: <code>0.mkv</code>, 37.5 MB, 1164×874, 20 fps, 1200 frames — a rainy night on the highway, 600 frame pairs. Compress it. Then the score:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">score = 100 · SegNet-distortion + 25 · rate + √(10 · PoseNet-distortion)<br></code></pre></td></tr></table></figure>
+
+<p>The thing that makes this challenge interesting is what &quot;distortion&quot; means. <strong>Nobody compares pixels.</strong></p>
+<ul>
+<li><strong>SegNet</strong> is a <code>UNet(efficientnet_b2)</code> doing 5-class semantic segmentation at 512×384. It looks only at the <em>second</em> frame of each pair, and distortion is the fraction of pixels whose argmax class changed.</li>
+<li><strong>PoseNet</strong> is a <code>FastViT-T12</code> that takes two consecutive frames and predicts ego-motion; distortion is the MSE of the first 6 dimensions.</li>
+<li><strong>Rate</strong> is archive size over 37.5 MB.</li>
+</ul>
+<p>So you are not asked to reconstruct the video. You are asked to reconstruct <em>the two networks&#39; opinions about the video</em>, and the 5 classes turn out to be brutal in a useful way: sky, trees, road signs and streetlights are all one class called &quot;background&quot;; a windshield wiper gets classified as a vehicle.</p>
+<p>The leaderboard right now: <strong>#157 at 0.103</strong>, archive 136 KB. The reference <code>baseline_fast</code> is 4.39.</p>
+<h2 id="The-only-exchange-rate-you-need"><a href="#The-only-exchange-rate-you-need" class="headerlink" title="The only exchange rate you need"></a>The only exchange rate you need</h2><p>Take the score apart and everything becomes a currency question. One byte of archive costs <code>6.66e-7</code> points. One pixel wrong in one frame costs <code>5.09e-4</code>. Divide:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">1 pixel wrong per frame ≈ 764 bytes of file size<br></code></pre></td></tr></table></figure>
+
+<p>That is the whole competition. Every design decision is &quot;am I willing to be wrong here so I can be smaller there&quot;, and for the leaderboard&#39;s solution the answer is <em>no, almost everywhere</em>: 88% of #157&#39;s score is still rate, and it only gets 23 pixels wrong per frame. It is not compressing video anymore; it is transmitting a very carefully maintained lie about a video.</p>
+<h2 id="My-idea"><a href="#My-idea" class="headerlink" title="My idea"></a>My idea</h2><p>Storing pixels is wasteful. A driving scene is mostly structure:</p>
+<ol>
+<li>There are three regions — <strong>sky, hood, road</strong> — and the first two do not matter at all. Replace them with something flat.</li>
+<li>Lane markings are <strong>straight line segments</strong>. Store them as vectors; it is both smaller and &quot;better for driving models&quot;.</li>
+<li>Vehicles are <strong>contours</strong>. Taillights, oncoming headlights, reflections on the hood, raindrops on the windshield — none of that can possibly matter.</li>
+<li>The wiper sweep does matter. Handle it separately.</li>
+<li>Extreme version: describe the whole frame as layered vector polygons and rebuild it.</li>
+</ol>
+<p>I wrote that down as five bullets, then spent the week finding out which of them survive contact with the metric. Each bullet became a question I could answer in bytes and pixels.</p>
+<h2 id="Eleven-experiments-one-honest-table"><a href="#Eleven-experiments-one-honest-table" class="headerlink" title="Eleven experiments, one honest table"></a>Eleven experiments, one honest table</h2><p>Every experiment is scored in the same unit: bytes saved, and pixels of SegNet disagreement bought. Hardware was a laptop 5080 with 16 GB.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E0</td>
+<td>What does SegNet actually see?</td>
+<td>5 classes, 72.5% of pixels never change class; wiper &#x3D; vehicle</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Can I render without a neural renderer?</td>
+<td><strong>No.</strong> Best naive render: 1,662 px&#x2F;frame wrong</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>How many bytes is the class map, losslessly?</td>
+<td>232 KB with spatial context, vs 401 KB for <code>xz</code></td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Does road-plane motion help?</td>
+<td><strong>Yes, −12%</strong> (185 → 163 KB) — but #157 already does this</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Can I just lie about the class map?</td>
+<td>~−0.003 score. The leaderboard already does it</td>
+</tr>
+<tr>
+<td>E6&#x2F;E7</td>
+<td>Vector lanes + vehicle motion as coding context</td>
+<td><strong>−11.1%</strong> on a weak baseline</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Same idea, but on #157&#39;s real token maps</td>
+<td>−1.5%</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Same idea, on top of #157&#39;s real encoder</td>
+<td><strong>−0.3%, and negative after parameter costs</strong></td>
+</tr>
+<tr>
+<td>E10</td>
+<td>Rebuild the whole frame as vector polygons</td>
+<td><strong>2.6–11× worse than #157</strong></td>
+</tr>
+</tbody></table>
+<h3 id="What-killed-it"><a href="#What-killed-it" class="headerlink" title="What killed it"></a>What killed it</h3><p><strong>The metric rewards reproducing SegNet&#39;s mistakes.</strong> In the far field, SegNet&#39;s class boundaries are not straight, and they are not noise either — they are irregular aliasing artifacts with a specific shape. A vector description produces the <em>correct</em> line; SegNet wants the <em>squiggly</em> one. At 764 bytes per wrong pixel per frame, being geometrically right is expensive.</p>
+<p><strong>The regions I wanted to delete were already free.</strong> The hood, including reflections, costs about 8 KB total across the whole video. The sky costs approximately nothing. I had a great plan for throwing away the cheapest things in the file.</p>
+<p><strong>Vector replacement is not new and does not work.</strong> PR #140 tried parametric lane curves replacing dense lane tokens; every variant was <em>larger</em>, the best being 1.7× the original. My own E10 agrees from the other direction: with 291 KB of polygon vertices I still get 73 px&#x2F;frame wrong, where #157 gets 23 px&#x2F;frame wrong in 116 KB.</p>
+<p><strong>And as a coding hint, the gain evaporates as the encoder gets better.</strong> This is the part that stings:</p>
+<ul>
+<li>weak baseline (context table + small MLP): <strong>−9.4%</strong></li>
+<li>strong baseline that replicates every context #157 uses (7-neighbourhood, previous frame, t−2, road-plane warp, row&#x2F;column position): <strong>−1.5%</strong></li>
+<li>actual #157 encoder, measured on real probabilities: <strong>−0.3%</strong></li>
+</ul>
+<p>A large enough neighbourhood plus motion compensation already implies &quot;lanes are locally straight&quot;. I was not adding information; I was adding a slower way to express information the encoder had.</p>
+<h2 id="Where-the-bytes-actually-go"><a href="#Where-the-bytes-actually-go" class="headerlink" title="Where the bytes actually go"></a>Where the bytes actually go</h2><p>The useful part came from refusing to trust my own baselines. To measure a real effect I decoded #157&#39;s archive with its own decoder and recorded, for every single token, the real 5-class probability it fed into its range coder. Then I could finally ask where its bytes go.</p>
+<p><img src="/posts/comma-video-compression-challenge/bit-budget.png" srcset="/img/loading.gif" lazyload alt="Where #157&#39;s token stream actually goes: 95.4% of the bytes are spent on 2.2% of the pixels, and 52% of the boundary bytes sit on the road&#x2F;lane seam" loading="lazy"></p>
+<p><strong>2.2% of the pixels eat 95% of the bytes.</strong> The interior of a region costs essentially nothing (4.7 KB for the whole video). Boundaries cost 98.2 KB.</p>
+<p>Within that, <strong>52% is the road&#x2F;lane seam</strong> — the single most expensive object in the video is the edge between asphalt and paint at 40 metres. <strong>73% of all bytes</strong> sit in rows 160–224, the far field near the horizon. And it is not the whole frame changing: only 1.25% of pixels differ from the previous frame, and those consume 58.2 KB of the total.</p>
+<p>If you want to beat 0.103, you need to save about 19.5 KB. There is no version of that which does not involve the far-field lane boundary. That single sentence is what I got out of the week.</p>
+<h2 id="The-bit-I-m-actually-proud-of"><a href="#The-bit-I-m-actually-proud-of" class="headerlink" title="The bit I&#39;m actually proud of"></a>The bit I&#39;m actually proud of</h2><p>Anybody can get a percentage improvement on a weak baseline. The reason I trust my negative result is that I built the rig to measure the real thing:</p>
+<ol>
+<li>Decode the leaderboard&#39;s archive with the leaderboard&#39;s decoder, and hook the range coder to record the true probability of every symbol.</li>
+<li>Verify the hook: the summed code length is <strong>105,371 bytes</strong>; the actual token stream in the archive is <strong>105,372 bytes</strong>. One byte of error over 105 thousand.</li>
+<li>Train a one-level corrector on top of the frozen encoder, zero-initialised so the starting point <em>is</em> #157. Any gain is a real gain in the real encoder.</li>
+<li>Always include a <strong>control</strong>: a corrector with no new inputs at all.</li>
+</ol>
+<p>The control is what saved me. It turns out that a corrector allowed to see nothing but its own context buys <strong>0.28 KB</strong> just from re-calibration. Adding all my lane geometry buys <strong>0.32 KB</strong> over that. The parameters to encode the corrector cost more than both. Without the control I would have written &quot;lane geometry saves 0.6 KB&quot; and believed it.</p>
+<p>That rig is reusable for any idea on this leaderboard: 4 minutes per decode, and it will tell you in an afternoon whether your idea is a 2% idea or a 0.3% idea.</p>
+<h2 id="What-I-got-wrong"><a href="#What-I-got-wrong" class="headerlink" title="What I got wrong"></a>What I got wrong</h2><p>In the interest of the thing being useful:</p>
+<ul>
+<li><strong>One video.</strong> Everything here is measured on 1,200 frames of night rain. The challenge ships <code>test_videos.zip</code> with 64 more videos; I did not run them.</li>
+<li><strong>My estimators are weaker than the real encoder.</strong> My best context model needs 159 KB where #157&#39;s needs 116 KB. Gains measured against a strong-but-not-real baseline are upper bounds.</li>
+<li><strong>I never retrained HPAC with lane channels.</strong> I bolted a corrector on top instead. Retraining might buy something, but the strong-baseline experiment says the ceiling is around 1.5%.</li>
+<li><strong>E10 assumes a perfect renderer</strong>, and my vector bitstream is entropy-coded in a lazy way. The real gap would be worse, not better.</li>
+</ul>
+<h2 id="What-I-d-do-next"><a href="#What-I-d-do-next" class="headerlink" title="What I&#39;d do next"></a>What I&#39;d do next</h2><p>The far field. 73% of the bytes, on lane and road-edge boundaries that jitter frame to frame. Two routes I have not ruled out:</p>
+<ol>
+<li><strong>Move the burden into the renderer.</strong> Let the far-field class map be coarse, and train the renderer <em>jointly</em> so it still produces an image SegNet classifies correctly. Right now the class map is treated as ground truth and the renderer merely obeys; the encoder and renderer should be negotiating.</li>
+<li><strong>Change the representation premise.</strong> Every submission so far stores a per-pixel class map, then renders. If the far field is 2% of pixels but 73% of bytes, maybe it should not be a pixel map at all.</li>
+</ol>
+<p>And the honest small one: if the constraint were CPU-only decoding or a much smaller encoder, the vector lane hint is worth a real −8%, because there you are not competing against a conv net with a 7×7 receptive field.</p>
+<p>I&#39;d be glad to hear from anyone who has attacked the far-field jitter — especially if you concluded it is hopeless for a reason I have not thought of.</p>
+<h2 id="How-much-of-this-is-AI"><a href="#How-much-of-this-is-AI" class="headerlink" title="How much of this is AI?"></a>How much of this is AI?</h2><p>The idea, the decomposition into three questions (rate, renderer, motion), the decision gates (&quot;≥8% on a weak baseline before spending a day on the real one&quot;, &quot;≥5% on the real encoder before writing a submission&quot;), and every decision to kill a line came from me. Claude Code wrote and ran the experiment code under my direction and produced the internal report; <strong>the post itself was drafted with AI assistance from that report.</strong></p>
+<p>I want to be explicit about it because comma&#39;s <a target="_blank" rel="noopener" href="https://github.com/commaai/comma_video_compression_challenge#coding-agents-and-llms-policy">policy</a> is deliberately strict — no AI-written PR descriptions, no AI-written submissions. I&#39;m not submitting anything here. This is a write-up of a dead end, and the dead end is documented in my own logs: script names, commands, one bug I had to fix (my first corrector trained only on hard pixels, unweighted, and &quot;improved&quot; the code length by 170 KB in the wrong direction).</p>
+<h2 id="About-me"><a href="#About-me" class="headerlink" title="About me"></a>About me</h2><p>I&#39;m a PhD student at Ohio State, and I like problems where the unit of progress is a byte and you have to build the instrument before you can trust the number. This challenge was that, and even a negative result was worth a week.</p>
+<p><strong>I&#39;m looking for a Summer 2027 internship</strong> in ML systems, inference optimization, or anything codec-shaped — compression, on-device deployment, evaluation infrastructure. I&#39;m on an F-1 visa, so a summer internship goes through CPT.</p>
+<p>Find me on <a target="_blank" rel="noopener" href="https://github.com/wzqvip">GitHub</a>.</p>
+<p>Thanks to the people ahead of me on the leaderboard, especially <code>darskkaa</code> (#157, and #151&#x2F;#140 before it) for publishing a decoder that made this measurement possible, and #140&#x2F;#146&#x2F;#150 for negative results that lined up with mine.</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Computer-Science/" class="category-chain-item">Computer Science</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/video-compression/" class="print-no-link">#video-compression</a>
+      
+        <a href="/tags/machine-learning/" class="print-no-link">#machine-learning</a>
+      
+        <a href="/tags/internship/" class="print-no-link">#internship</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>764 Bytes per Pixel: Notes from the comma Video Compression Challenge</div>
+      <div>https://wzqvip.github.io/posts/comma-video-compression-challenge/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月4日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/PVE-UI%E5%81%87%E6%AD%BB-pvestatd%E5%B4%A9%E6%BA%83%E6%8E%92%E6%9F%A5/" title="PVE 网页打不开、SSH 里 qm list 卡住：元凶是 pvestatd 崩溃后永不自愈">
+                        <span class="hidden-mobile">PVE 网页打不开、SSH 里 qm list 卡住：元凶是 pvestatd 崩溃后永不自愈</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
