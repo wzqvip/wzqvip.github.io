@@ -37,8 +37,8 @@ index_img: "/posts/pcb-prototype-badge/lcd-458x640.jpg"
 
 ## 设计要点
 
-To be continued.。
+To be continued.
 
 ## 复盘
 
-To be continued.。
+To be continued.

@@ -32,4 +32,4 @@ index_img: "/posts/pcb-esp32-super-button/modules-480x354.jpg"
 
 ## 复盘
 
-To be continued.。
+To be continued.

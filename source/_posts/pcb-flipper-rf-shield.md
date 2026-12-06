@@ -52,8 +52,8 @@ Flipper Zero 自带 Sub-GHz 用的是 CC1101，但功率和频段覆盖有限，
 
 ## 设计要点
 
-To be continued.。
+To be continued.
 
 ## 复盘
 
-To be continued.。
+To be continued.

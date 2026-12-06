@@ -29,8 +29,8 @@ GeekPie 键盘工程的一部分。核心思路是**把主控做成可插拔模�
 
 ## 设计要点
 
-To be continued.。
+To be continued.
 
 ## 复盘
 
-To be continued.。
+To be continued.

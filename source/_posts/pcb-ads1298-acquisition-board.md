@@ -64,12 +64,12 @@ IMU       ← 惯性传感器（P17 引出 SDA/SCL/GND/1V8/3V3）
 
 ## 为什么做 dev kit
 
-To be continued.。
+To be continued.
 
 ## 实测
 
-To be continued.。
+To be continued.
 
 ## 复盘
 
-To be continued.。
+To be continued.

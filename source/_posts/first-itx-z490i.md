@@ -66,4 +66,4 @@ index_img: "/posts/first-itx-z490i/01-exterior.jpg"
 - 矿潮那几年被迫学会了很多「歪门邪道」：刷 BIOS、用专业卡亮机、挑 ES
 - ES 不是不能买，但要先怀疑主板
 
-这台机器后来去哪儿了、为什么最后换掉——To be continued.。
+这台机器后来去哪儿了、为什么最后换掉——To be continued.

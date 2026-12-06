@@ -46,7 +46,7 @@ index_img: "/posts/pcb-ehs-gas-cylinder-manager/terminal-photo-480x360.jpg"
 
 ## 为什么这么设计
 
-To be continued.。
+To be continued.
 
 ## 实物
 
@@ -58,4 +58,4 @@ To be continued.。
 
 ## 复盘
 
-To be continued.。
+To be continued.

@@ -90,12 +90,12 @@ v2 的实物：正面两颗 `R100` 采样电阻，背面是 `100` 标号的功�
 
 ## 这套结构的用意
 
-To be continued.。
+To be continued.
 
 ## 实测
 
-To be continued.。
+To be continued.
 
 ## 复盘
 
-To be continued.。
+To be continued.
