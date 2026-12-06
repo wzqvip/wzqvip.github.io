@@ -118,7 +118,8 @@ hexo.extend.generator.register('hardware', function (locals) {
   const intro = posts.length
     ? `<p class="td-intro">硬件杂谈：从自己装过的电脑主机，`
       + `以及本科（计算机）期间画的 PCB 板子。每篇都写清配置、成本和踩过的坑，`
-      + `共 ${posts.length} 篇。</p>`
+      + `共 ${posts.length} 篇。 (注： 2026前大量文章内容使用AI撰写与完善，照片均为实物，`
+      + `部分描述存在偏差，仅供参考。)</p>`
     : '<p class="td-intro">硬件内容整理中。</p>';
 
   return {
