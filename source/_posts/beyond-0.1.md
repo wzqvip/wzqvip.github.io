@@ -46,7 +46,7 @@ The other submission that mattered to us was #156, `tcm_ctxmix`: a hand-written 
 
 ## The road that didn't work
 
-My first two weeks went into the structured/vectorized route: decompose the scene into sky / hood / road / lane markings / vehicles, store geometry, render. I wrote up the whole failure in the previous post; the short version, because it explains why the rest of this project looks the way it does:
+My first effort went into the structured/vectorized route: decompose the scene into sky / hood / road / lane markings / vehicles, store geometry, render. I wrote up the whole failure in the previous post; the short version, because it explains why the rest of this project looks the way it does:
 
 | experiment | idea                                                             | result                                           |
 | ---------- | ---------------------------------------------------------------- | ------------------------------------------------ |
