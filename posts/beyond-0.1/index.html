@@ -1,0 +1,1150 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="A zero-weight CNN trained during inflation, mixed into a context-mixing coder, took the submission from 0.103 to 0.0883. The hard part was not the model; it was making every machine produce the same b">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond 0.1: Training a neural network while it decodes">
+<meta property="og:url" content="https://wzqvip.github.io/posts/beyond-0.1/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="A zero-weight CNN trained during inflation, mixed into a context-mixing coder, took the submission from 0.103 to 0.0883. The hard part was not the model; it was making every machine produce the same b">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wzqvip.github.io/img/figs/archive_bytes.png">
+<meta property="og:image" content="https://wzqvip.github.io/img/figs/t4_timing.png">
+<meta property="og:image" content="https://wzqvip.github.io/img/figs/token_stream.png">
+<meta property="article:published_time" content="2026-12-08T02:00:00.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="internship">
+<meta property="article:tag" content="machine-learning">
+<meta property="article:tag" content="video-compression">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wzqvip.github.io/img/figs/archive_bytes.png">
+  
+  
+  
+  <title>Beyond 0.1: Training a neural network while it decodes - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Beyond 0.1: Training a neural network while it decodes"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-08 10:00" pubdate>
+          2026年12月8日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          12k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          104 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Beyond 0.1: Training a neural network while it decodes</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>Several days ago I wrote up <a href="https://wzqvip.github.io/posts/comma-video-compression-challenge/">my failed attempt</a> at the <a target="_blank" rel="noopener" href="https://github.com/commaai/comma_video_compression_challenge">comma.ai video compression challenge</a>. The conclusion was that my geometric idea was noise, and that the leaderboard&#39;s 0.1033 was very hard to beat. This post is the sequel: what we actually did, why it worked, and what it cost.</p>
+<p>The result: <strong>PR <a target="_blank" rel="noopener" href="https://github.com/commaai/comma_video_compression_challenge/pull/158">#158</a>, archive 113,426 B, official score 0.0883</strong> (the evaluator prints two decimals, so it shows 0.09). The official job ran in 15 min 55 s against the 30 min limit — a little faster than we had budgeted for.</p>
+<span id="more"></span>
+
+<p>A quick reminder of the metric:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">score = 100 · SegNet-distortion + 25 · rate + √(10 · PoseNet-distortion)<br></code></pre></td></tr></table></figure>
+
+<p>with <code>rate = archive_size / 37,545,489</code>. One byte is 6.66e-7 points, one wrong SegNet pixel in one frame is 5.09e-4, so <strong>1 px&#x2F;frame ≈ 764 bytes</strong>. That exchange rate drove everything below.</p>
+<h2 id="Where-the-bytes-were"><a href="#Where-the-bytes-were" class="headerlink" title="Where the bytes were"></a>Where the bytes were</h2><p>The top submission at the time, #157, spent its 136 KB like this:</p>
+<table>
+<thead>
+<tr>
+<th>component</th>
+<th align="right">bytes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>600 semantic token maps (HPAC coder)</td>
+<td align="right">105,372</td>
+</tr>
+<tr>
+<td>HPAC model weights</td>
+<td align="right">11,451</td>
+</tr>
+<tr>
+<td>neural renderer</td>
+<td align="right">12,141</td>
+</tr>
+<tr>
+<td>pose&#x2F;motion carrier</td>
+<td align="right">4,248</td>
+</tr>
+<tr>
+<td>motion compensation</td>
+<td align="right">2,326</td>
+</tr>
+<tr>
+<td>warp + misc</td>
+<td align="right">336</td>
+</tr>
+</tbody></table>
+<p><img src="/img/figs/archive_bytes.png" srcset="/img/loading.gif" lazyload alt="archive composition" loading="lazy"></p>
+<p>Its SegNet distortion is 23 px&#x2F;frame and PoseNet is at the noise floor (8e-8). At 764 bytes per pixel, #157 is nowhere near &quot;compressing video&quot; — it is transmitting a very carefully maintained description of what two neural networks will think of the video.</p>
+<p>Two things stand out. First, <strong>88% of the score is rate</strong>. Second, the token stream is the biggest single item, and it is coded by a <em>learned</em> entropy model — which means it stores 11.4 KB of weights just to describe probabilities.</p>
+<p>The other submission that mattered to us was #156, <code>tcm_ctxmix</code>: a hand-written context-mixing coder (in the spirit of cmix&#x2F;PAQ) that codes the same 600 token maps in <strong>100,466 B</strong> with <strong>zero stored weights</strong>. Context mixing sidesteps the weights problem by not having any: it is a fixed set of 77–96 hashed context models plus mixers and APMs, all integer, all in the code.</p>
+<h2 id="The-road-that-didn-t-work"><a href="#The-road-that-didn-t-work" class="headerlink" title="The road that didn&#39;t work"></a>The road that didn&#39;t work</h2><p>My first effort went into the structured&#x2F;vectorized route: decompose the scene into sky &#x2F; hood &#x2F; road &#x2F; lane markings &#x2F; vehicles, store geometry, render. I wrote up the whole failure in the previous post; the short version, because it explains why the rest of this project looks the way it does:</p>
+<table>
+<thead>
+<tr>
+<th>experiment</th>
+<th>idea</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E6&#x2F;E7</td>
+<td>fitted lane lines + independent vehicle motion as coding context</td>
+<td>−11.1% on a weak baseline</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>same, on #157&#39;s real token maps</td>
+<td>−1.5%</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>same, on top of #157&#39;s real encoder</td>
+<td><strong>−0.3%</strong>, negative after parameter costs</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>rebuild frames from vector polygons</td>
+<td>2.6–11× worse than #157</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>block translation and raindrop hotspots</td>
+<td>motion is not translation; hotspots are streaks</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>sub-pixel rendering to make SegNet wobble on purpose</td>
+<td>best case still 97 px&#x2F;frame wrong</td>
+</tr>
+<tr>
+<td>E13</td>
+<td>reorder patches inside #157&#39;s coder</td>
+<td>1.1 KB</td>
+</tr>
+<tr>
+<td>E14</td>
+<td>zero-byte post-processing to fix SegNet errors</td>
+<td>all worse; PoseNet is too sensitive</td>
+</tr>
+<tr>
+<td>E17&#x2F;E19</td>
+<td>renderer bit reduction + quantisation-aware retraining</td>
+<td>1.3 KB costs PoseNet a factor of 30,000</td>
+</tr>
+<tr>
+<td>E18</td>
+<td>SReC-style layered coding instead of HPAC</td>
+<td>43% worse</td>
+</tr>
+</tbody></table>
+<p>Two numbers explain the whole phase. #157&#39;s token stream spends <strong>95% of its bytes on 2.2% of the pixels</strong> (the boundaries), and <strong>73% of those are in the far field</strong>, about half on the &quot;road | lane-line&quot; boundary. That is SegNet&#39;s noisy per-frame response to fine image detail; no low-dimensional geometric description can reproduce it, and at 764 bytes per wrong pixel, being geometrically <em>right</em> is expensive.</p>
+<p>The budget said it all: the best patches I could find summed to ~2 KB, and the gap was 4.9 KB.</p>
+<h2 id="The-pivot-read-how-the-rules-charge-you"><a href="#The-pivot-read-how-the-rules-charge-you" class="headerlink" title="The pivot: read how the rules charge you"></a>The pivot: read how the rules charge you</h2><p>The rules say <strong>code is free; data is charged</strong>. That one sentence is the reason this project exists, and I had not used it. #157&#39;s 11.4 KB of HPAC weights is data. #156&#39;s TCM is code.</p>
+<p>So the first real move was embarrassingly simple: keep #157&#39;s renderer, carrier and 600 token maps — the parts that took weeks to get right — and code the token maps with #156&#39;s coder instead.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">#157</th>
+<th align="right">fusion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>token stream + model weights + MC params</td>
+<td align="right">≈119,470</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>TCM (code, no weights)</td>
+<td align="right">—</td>
+<td align="right">100,466</td>
+</tr>
+<tr>
+<td>archive</td>
+<td align="right">135,976</td>
+<td align="right"><strong>116,964</strong></td>
+</tr>
+<tr>
+<td>score</td>
+<td align="right">0.1033</td>
+<td align="right"><strong>0.0907</strong></td>
+</tr>
+</tbody></table>
+<p>The frames stay byte-identical (<code>0.raw</code> equals #157&#39;s on the same GPU), so SegNet and PoseNet are unchanged and the entire 19 KB gain is rate. That immediately put us below #156&#39;s own result and within 1 KB of the 0.1 line.</p>
+<p>But it also showed where the remaining opportunity was: 96.5 KB of the archive is token stream, and nobody has spent a GPU on it.</p>
+<h2 id="The-idea-spend-time-not-bytes"><a href="#The-idea-spend-time-not-bytes" class="headerlink" title="The idea: spend time, not bytes"></a>The idea: spend time, not bytes</h2><p>The decoder gets a T4 for 30 minutes, and while TCM is doing its integer arithmetic on the CPU, the GPU is completely idle.</p>
+<p>So: <strong>train a small CNN during inflation, and mix its predictions into TCM&#39;s context model.</strong> The weights start from a fixed seed, are never stored, and are learned from the frames as they are decoded. The model is free in bytes; we pay with GPU time we already have.</p>
+<p>That is the whole trick, and it is only possible because of a property that has nothing to do with compression: <strong>the encoder and the decoder must be bit-identical, on different GPUs.</strong> The encoder runs on an RTX 5080; the decoder runs on a T4 with a different driver, a different cuDNN, and a different number of SMs. Any floating-point expression that is not exactly reproducible — <code>expf</code>, <code>logf</code>, a reduction whose order depends on the number of SMs — will desynchronise the arithmetic decoder and turn the output into noise.</p>
+<p>So the model had to be integer-only. All of it:</p>
+<ul>
+<li><strong>int8 activations and weights</strong>, with power-of-two scales. Every sum stays under 2^24, so fp32 additions are exact and independent of order.</li>
+<li><strong>int32 fixed-point master weights</strong>, with an integer Adam (integer m&#x2F;v, integer square root, integer shifts). Weights are re-quantised to int8 every step with a per-tensor power-of-two scale derived from the tensor&#39;s max, so int8 always uses its full range.</li>
+<li><strong>stochastic rounding</strong> with a counter-based integer hash, seeded by <code>(seed, salt, element index)</code>, so the same roundings happen on every device.</li>
+<li><strong>integer log-softmax</strong>: logits are in units of 1&#x2F;128 nat, and the probability is computed as <code>Q8_c = round(256 · log2 p_c)</code> with two tables (<code>T[d] = round(2^20 e^(−d/128))</code>, <code>LG[i] = round(2^32·256·log2(·))</code>) generated once with <code>decimal</code> and verified by sha256.</li>
+</ul>
+<p>One more war story from this layer: the first version of the weight-gradient reduction used cuDNN&#39;s convolution backward, and on the T4 it produced errors of 0.0286 — not integers. cuDNN was using Winograd&#x2F;FFT-style algorithms; deterministic mode did not help. Weight gradients had to become an unfold plus segmented fp32 matrix multiply (1024 terms per segment, fp64 across segments), which is exact on both GPUs.</p>
+<h2 id="The-network-and-the-input-that-leaked"><a href="#The-network-and-the-input-that-leaked" class="headerlink" title="The network, and the input that leaked"></a>The network, and the input that leaked</h2><p>The model is deliberately small: <strong>55,061 parameters</strong>, a 27-channel temporal branch (t−1, t−2, the three maps TCM itself reprojects, and y&#x2F;x coordinates) and a 6-channel vertical-causal branch for the current frame. Its logits feed <strong>all 30 first-layer mixers of TCM</strong>, not a final mixer — that was worth ~0.7 KB.</p>
+<p>Decoding is CPU–GPU cooperative: TCM decodes one 512-pixel row at a time, and the CNN scores row <em>y+1</em> (384 round trips per frame, 104 µs each). Training lags two frames so it overlaps decoding. The schedule is 20 passes over the replay window per frame for the first 100 frames, 10 until frame 300, then 6.</p>
+<p>The research phase was where the honest numbers came from, and it was not a straight line:</p>
+<ul>
+<li><strong>Upper bound first.</strong> Mixing HPAC&#39;s probabilities with TCM&#39;s gave −6.8%, which told us the two model classes are complementary and worth ~3.5 KB. But HPAC&#39;s weights are charged, so this was only a ceiling.</li>
+<li><strong>Block-causal does not work.</strong> Predicting 16 rows at a time saved only 615 B: inside a block you cannot see the rows above or the pixels to the left, and the bytes are on boundaries.</li>
+<li><strong>Row-causal does.</strong> A PixelCNN-style vertical-causal network, width 48, 12 passes per frame: −3,572 B.</li>
+<li><strong>Weight the loss by TCM&#39;s own code lengths.</strong> The decoder knows how many bits each already-decoded pixel cost, so the CNN can specialize on TCM&#39;s weaknesses. It reached the same gain with a quarter of the compute; the weighting itself is worth ~0.5 KB.</li>
+<li><strong>Rhythm beats width.</strong> For the same total number of steps, concentrating them in the first few hundred frames saved another 0.6–0.7 KB. More compute — EMA, learning-rate decay, bigger windows, conditional heads — was a plateau, and with too many steps, rarely-visited regions drift and pollute the mixers.</li>
+<li><strong>And the leak.</strong> The early simulation fed the network motion-compensation parameters fitted on frame <em>t</em> itself. The decoder does not have those. Fixing it to use the maps TCM computes at the start of each frame (which differ on 27% of pixels) invalidated about 0.6 KB of earlier gains; every number in this post is from the fixed protocol.</li>
+</ul>
+<p>In parallel, a second session probed the rest of TCM&#39;s surface: its parameters were already converged, using future frames made things 3% worse, a long-range match model saved 187 B, and recoding the renderer and carrier saved 0 B. The conclusion was that TCM had nothing left on its own — any kilobyte-scale win had to add a new source of information. The CNN is that source.</p>
+<h2 id="The-part-that-took-the-time"><a href="#The-part-that-took-the-time" class="headerlink" title="The part that took the time"></a>The part that took the time</h2><p>The compressed story is above. The honest story is that the first integer versions trained badly, and the bugs did not throw a single exception.</p>
+<p><strong>The collapse.</strong> The first working version trained perfectly for 55 frames, then exploded: the CNN&#39;s standalone byte count went from 3,779 B to 42,514 B by frame 59, and the training loss from 0.12 to 1.9 bits&#x2F;px. Three different stabilisation schedules reproduced it somewhere between frames 34 and 70. The cause: the int8 quantisation used a <em>fixed</em> weight scale. As Adam pushed the weights up they saturated at ±127, the network lost its expressiveness, and it degenerated into an almost constant output. The fix was the per-tensor dynamic power-of-two scale and int32 master weights. The failure was invisible in the loss for dozens of frames — only the saturation ratio and the standalone byte count showed it coming.</p>
+<p><strong>Then it learned, but 3× too slowly.</strong> The next version did not collapse, but captured only 29% of the gain a float reference model got. A diagnostic that compares, for the same weights, the <em>direction</em> of the integer gradients with a float reference network found:</p>
+<ul>
+<li>the residual add cut the autograd graph, so <strong>only the output head was training</strong>;</li>
+<li>the exponent-alignment op divided by <code>2^s</code> in the forward and forgot the <code>2^-s</code> in the backward, so residual branches had gradients scaled by the wrong power of two, amplifying with depth (one tensor reached 5.5e24);</li>
+<li>one residual block contained <em>two</em> GELUs; the float reference has one, and the parameter count was identical, so nothing else caught it.</li>
+</ul>
+<p>After fixing those, another round found two more Jacobian errors and a rounding bias in the integer Adam. Then a dedicated pass compared gradient directions again: the median cosine was <strong>0.57</strong> with a fixed scale, and <strong>0.96–0.98</strong> after the fixes. One more: the integer Adam had no bias correction, so the first ~25 frames trained at 1.6–6.5× the intended step size.</p>
+<p>The lesson I would carry to any project like this: <strong>bit-exactness tests are necessary but not sufficient.</strong> Every version was perfectly reproducible on CPU and GPU — and trained in the wrong direction. The test that ended the hunt compares the <em>direction</em> of the integer gradients against a float reference. It is the only test that would have caught those bugs at once.</p>
+<h2 id="Making-it-fast-enough"><a href="#Making-it-fast-enough" class="headerlink" title="Making it fast enough"></a>Making it fast enough</h2><p>The reference implementation ran at 1,498 ms per training step on a T4; the 20&#x2F;10&#x2F;6 schedule needs ~5,800 steps, which does not fit in 30 minutes. Cutting steps was not an option — each step reduction cost 0.5–1.1 KB — so the step itself had to get faster.</p>
+<table>
+<thead>
+<tr>
+<th>change (all bit-identical to the reference, or separately verified)</th>
+<th align="right">T4 per step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>reference implementation</td>
+<td align="right">1,498 ms</td>
+</tr>
+<tr>
+<td>FastModel (exact fp32 convolution path, fused backward)</td>
+<td align="right">191.6 ms</td>
+</tr>
+<tr>
+<td>grad32 (fp32 between quantisation points, still GPU-deterministic)</td>
+<td align="right">165.7 ms</td>
+</tr>
+<tr>
+<td>GEMM on fp16 tensor cores (integer inputs are exact in fp16, fp32 accumulate)</td>
+<td align="right"><strong>113.9 ms</strong></td>
+</tr>
+</tbody></table>
+<p>The last row is below the 125 ms of the research float network. The remaining overhead was <code>torch.compile</code>: 68 graphs, 487 kernels, cold-compiled at first use, ~100 s of the cold start. Compiling one whole row at a time and capturing it in a CUDA Graph, keeping all per-frame changing values in static buffers so the graph is recorded once, disabling pointwise autotuning during the cold start, and overlapping rendering with decoding in a background thread got the official job to <strong>15 min 55 s</strong>.</p>
+<p><img src="/img/figs/t4_timing.png" srcset="/img/loading.gif" lazyload alt="T4 inflation budget" loading="lazy"></p>
+<h2 id="Results"><a href="#Results" class="headerlink" title="Results"></a>Results</h2><p><img src="/img/figs/token_stream.png" srcset="/img/loading.gif" lazyload alt="token stream" loading="lazy"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">#157</th>
+<th align="right">fusion (step 1)</th>
+<th align="right">online CNN (step 2)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>token stream</td>
+<td align="right">105,372</td>
+<td align="right">100,466</td>
+<td align="right"><strong>96,928</strong></td>
+</tr>
+<tr>
+<td>archive</td>
+<td align="right">135,976</td>
+<td align="right">116,964</td>
+<td align="right"><strong>113,426</strong></td>
+</tr>
+<tr>
+<td>score</td>
+<td align="right">0.1033</td>
+<td align="right">0.0907</td>
+<td align="right"><strong>0.0883</strong></td>
+</tr>
+</tbody></table>
+<p>The official evaluation reports <code>SegNet 0.00011876</code>, <code>PoseNet 0.00000008</code>, <code>rate 0.00302103</code>, printed as <code>0.09</code> (exact <strong>0.088296</strong>). The 600-frame token stream is 96,928 B and decodes to the same 600 maps (sha <code>bb4e302a…</code>); the encoder&#x2F;decoder per-frame state hashes match on the 5090, 5080 and T4.</p>
+<h2 id="What-I-take-away"><a href="#What-I-take-away" class="headerlink" title="What I take away"></a>What I take away</h2><ul>
+<li><strong>Read how the rules charge you.</strong> &quot;Code is free, data is charged&quot; produced both big wins here (fusion −19 KB, online training −3.5 KB). My first two days of geometry stuck with #157&#39;s learned coder and got −0.3%.</li>
+<li><strong>Validate on the strongest real baseline.</strong> −11% on a weak baseline became −0.3% on the real encoder. The earlier you pay the real byte cost, the earlier you can stop.</li>
+<li><strong>Watch for information leaks.</strong> The early motion-compensation inputs and the local-neighbour features both used information the decoder does not have, each worth ~1 KB &#x2F; ~0.6 KB of imaginary gains. Ask of every input: does the decoder have it?</li>
+<li><strong>Integer training bugs do not throw.</strong> A network that learns 3× too slowly is &quot;working&quot;. Comparing the standalone byte count against a float reference, segment by segment, is what found them.</li>
+<li><strong>Determinism is a feature, not a chore.</strong> Making the decode path integer-only is what made everything else possible; it also gave us per-frame state hashes that localise any desync to a frame.</li>
+<li><strong>Spend the resource that is not charged.</strong> The challenge charges bytes and hands you 30 minutes of an otherwise idle GPU during CPU decoding. Zero-weight online training is a way to convert one into the other.</li>
+</ul>
+<p>The code is in <code>submissions/tcm_online_nn/</code> in the PR; the frames come from #157&#39;s renderer and carrier, and the token coder is a modified integer implementation of #156&#39;s TCM (with a row-level API and one extra mixer input). Per the challenge&#39;s LLM policy, the PR lists what AI assistants contributed in <code>CLAUDE_CHANGES.md</code>; I reviewed the code and own the submission.</p>
+<p>If you&#39;re working on this challenge, or on decode-time adaptation for video codecs, I&#39;d love to compare notes.</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Computer-Science/" class="category-chain-item">Computer Science</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/video-compression/" class="print-no-link">#video-compression</a>
+      
+        <a href="/tags/machine-learning/" class="print-no-link">#machine-learning</a>
+      
+        <a href="/tags/internship/" class="print-no-link">#internship</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Beyond 0.1: Training a neural network while it decodes</div>
+      <div>https://wzqvip.github.io/posts/beyond-0.1/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/comma-video-compression-challenge/" title="764 Bytes per Pixel: Notes from the comma Video Compression Challenge">
+                        <span class="hidden-mobile">764 Bytes per Pixel: Notes from the comma Video Compression Challenge</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,1084 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="上科大 2025 新生录取通知书里的可交互礼物：PCB 做校园地图、亚克力做建筑模型、35 颗 WS2812 做灯光。我在 InterStudio 从文旅板 debug 开始，做到了模块化改版和 600 片的量产">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[PCB] Pin Campus Book：把校园做进录取通知书">
+<meta property="og:url" content="https://wzqvip.github.io/posts/pin-campus-book/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="上科大 2025 新生录取通知书里的可交互礼物：PCB 做校园地图、亚克力做建筑模型、35 颗 WS2812 做灯光。我在 InterStudio 从文旅板 debug 开始，做到了模块化改版和 600 片的量产">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wzqvip.github.io/posts/pin-campus-book/12-product.jpg">
+<meta property="article:published_time" content="2024-12-11T04:00:00.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="Homelab">
+<meta property="article:tag" content="PVE">
+<meta property="article:tag" content="Teardown">
+<meta property="article:tag" content="塔可">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="拆解">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="群晖">
+<meta property="article:tag" content="随记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wzqvip.github.io/posts/pin-campus-book/12-product.jpg">
+  
+  
+  
+  <title>[PCB] Pin Campus Book：把校园做进录取通知书 - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="[PCB] Pin Campus Book：把校园做进录取通知书"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2024-12-11 12:00" pubdate>
+          2024年12月11日 中午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          3.5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          30 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">[PCB] Pin Campus Book：把校园做进录取通知书</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="Pin-Campus-Book：把校园做进录取通知书"><a href="#Pin-Campus-Book：把校园做进录取通知书" class="headerlink" title="Pin Campus Book：把校园做进录取通知书"></a>Pin Campus Book：把校园做进录取通知书</h1><p>这是上科大 <strong>2025 级新生录取通知书</strong>里附的礼物，由学校社团 <strong>InterStudio</strong> 设计制作。</p>
+<p>传统的新生礼物多是静态工艺品，新生的身份是观察者。这次做的是一个<strong>可交互的「掌上校园」</strong>：上层是亚克力建筑模型，下层是印着校园地图的 PCB，配上多模态交互和一个低门槛的开发环境，希望新同学拿到手就能自己改、自己玩。</p>
+<p><img src="/posts/pin-campus-book/12-product-640x453.jpg" srcset="/img/loading.gif" lazyload alt="成品" loading="lazy"></p>
+<p>亮起来的样子：下面那层是 PCB 做的校园地图，上面是亚克力的建筑，靠板上的 LED 从底下打光。背景是那本红色的录取通知书。</p>
+<ul>
+<li>项目主页：<a target="_blank" rel="noopener" href="https://github.com/ForePhysics/2025-pin-campus-book">github.com&#x2F;ForePhysics&#x2F;2025-pin-campus-book</a></li>
+<li>固件仓库：<a target="_blank" rel="noopener" href="https://github.com/ForePhysics/PinCityBook">github.com&#x2F;ForePhysics&#x2F;PinCityBook</a></li>
+<li>官方介绍视频：<a target="_blank" rel="noopener" href="https://www.douyin.com/video/7528710145913883930">抖音</a> · <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1FHuRzFEdo/">B 站 1</a> · <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17ugEzxEQN/">B 站 2</a></li>
+</ul>
+<p>我在 2024 年 12 月 11 日加入社团，岗位是 <strong>PCB 工程师 &#x2F; 嵌入式开发</strong>。整个项目我经历了三个阶段：<strong>接手 debug → 改版重画 → 生产落地</strong>。</p>
+<h2 id="第一阶段：Pin-City-Book"><a href="#第一阶段：Pin-City-Book" class="headerlink" title="第一阶段：Pin City Book"></a>第一阶段：Pin City Book</h2><p>最早那一版叫 <strong>Pin City Book</strong>（天际线文旅 &#x2F; 插楼项目），主控板一颗 ESP32（WROOM 32），核心就两件事：<strong>读传感器姿态</strong>、<strong>点灯</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>子系统</th>
+<th>型号 &#x2F; 引脚</th>
+<th>干什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主控</td>
+<td>ESP32 WROOM 32</td>
+<td>逻辑与灯控</td>
+</tr>
+<tr>
+<td>灯板</td>
+<td>两条 WS2812，左 IO25 共 19 颗 &#x2F; 右 IO27 共 16 颗</td>
+<td>35 颗灯，点亮建筑与时间轴</td>
+</tr>
+<tr>
+<td>姿态</td>
+<td>MPU6050（I²C 0x68）</td>
+<td>倾斜与朝向</td>
+</tr>
+<tr>
+<td>触控</td>
+<td>3 个触控 IO</td>
+<td>返回 &#x2F; 取消 &#x2F; 确认</td>
+</tr>
+<tr>
+<td>NFC</td>
+<td>PN532（I²C 0x24）</td>
+<td>刷卡交互</td>
+</tr>
+<tr>
+<td>电量</td>
+<td>MAX 系电量计（I²C 0x36）</td>
+<td>电池管理</td>
+</tr>
+<tr>
+<td>震动</td>
+<td>IO4</td>
+<td>反馈</td>
+</tr>
+</tbody></table>
+<p>主控板和灯板之间用两条 8 pin 的 <strong>FPC 排线</strong>连接（<code>FPC-1</code> 走灯与触控，<code>FPC-2</code> 走 I²C 与几个 IO）。</p>
+<p>两种玩法都已经在固件里跑通：</p>
+<ol>
+<li><strong>重力滚动时光机</strong>：水平握持，左手往下压 &#x3D; 时间 −，右手往下压 &#x3D; 时间 +，像滚轮一样拨动年份</li>
+<li><strong>插楼</strong>：板子上有 1~12 号位置，站在哪个位置、板子朝向哪栋建筑，就点亮那栋</li>
+</ol>
+<h3 id="接手时它跑不通"><a href="#接手时它跑不通" class="headerlink" title="接手时它跑不通"></a>接手时它跑不通</h3><p>这是我加入社团后的第一个任务。社团之前已经做过几版「文旅板」，但<strong>一直没跑通</strong>。我接手之后是从最基础的 debug 开始：先把esp32跑起来，再逐个子系统验证。</p>
+<p><img src="/posts/pin-campus-book/02-wenlv-black-480x640.jpg" srcset="/img/loading.gif" lazyload alt="文旅板（黑）" loading="lazy"></p>
+<p>黑板的丝印挺用心：<code>Inter</code> ，旁边是「文旅终端」，还有 <code>TOUCH</code> 触摸区图标、<code>MOTOR</code> 马达、<code>3V BAT</code> 电池、<code>LiPo-Charge</code> 充电，以及一句 <code>Made on Earth by humans</code>。</p>
+<h4 id="坑一：串口收发画反了"><a href="#坑一：串口收发画反了" class="headerlink" title="坑一：串口收发画反了"></a>坑一：串口收发画反了</h4><p><img src="/posts/pin-campus-book/03-wenlv-debug-480x447.jpg" srcset="/img/loading.gif" lazyload alt="跳线 override" loading="lazy"></p>
+<p>照片上那条红色的线是我手动加的<strong>跳线</strong>——这一版的 <strong>UART 收发画反了</strong>（TX&#x2F;RX 接反），只能靠飞线绕过板上的走线，先把通信跑起来。</p>
+<p><img src="/posts/pin-campus-book/04-usbc-detail-480x640.jpg" srcset="/img/loading.gif" lazyload alt="USB-C 与串口芯片" loading="lazy"></p>
+<p>近距离能看到那颗 <code>USB Serial</code> 芯片和 USB-C 口。飞线只是让固件能烧进去，真正的修法是<strong>重新画一版</strong>。</p>
+<h4 id="坑二：PWM-供电短路"><a href="#坑二：PWM-供电短路" class="headerlink" title="坑二：PWM 供电短路"></a>坑二：PWM 供电短路</h4><p><img src="/posts/pin-campus-book/05-scope-480x360.jpg" srcset="/img/loading.gif" lazyload alt="示波器" loading="lazy"></p>
+<p>这台 <strong>DS203</strong> 便携示波器那段时间几乎不离手。抓到的问题出在 <strong>PWM 供电</strong>上——有短路，波形完全不对（峰峰值、占空比都离谱，还带振铃）。</p>
+<p>这种故障靠猜是猜不出来的：「灯不亮」既可能是固件没输出、也可能是 PWM 被拉死，示波器一看就知道是哪一头。</p>
+<h4 id="坑三：GPS-在室内当然收不到"><a href="#坑三：GPS-在室内当然收不到" class="headerlink" title="坑三：GPS 在室内当然收不到"></a>坑三：GPS 在室内当然收不到</h4><p><img src="/posts/pin-campus-book/06-gps-debug-480x360.jpg" srcset="/img/loading.gif" lazyload alt="GPS debug" loading="lazy"></p>
+<p>外接的 GPS 模组一直显示 <code>No GPS Fix</code>。查了半天才发现是<strong>在室内</strong>——没有信号。最后抱着板子出门去 debug 了。</p>
+<blockquote>
+<p>这块板子从「能上电」到「功能全通」，80% 的时间都花在这些事上。而且它们的原因完全不同：一个是画错、一个是短路、一个是物理常识。</p>
+</blockquote>
+<h3 id="地图板：PCB-本身就是画面"><a href="#地图板：PCB-本身就是画面" class="headerlink" title="地图板：PCB 本身就是画面"></a>地图板：PCB 本身就是画面</h3><p>最花心思的其实是<strong>地图板</strong>——它看起来像印刷品，但整块都是 PCB：</p>
+<p><img src="/posts/pin-campus-book/07-map-board-480x415.jpg" srcset="/img/loading.gif" lazyload alt="地图板" loading="lazy"></p>
+<p><strong>地图、建筑轮廓、中文标注、年份刻度全部是用阻焊层和丝印画出来的。</strong> 那些「深色的线」是阻焊开窗，白色的字是丝印。好处是：</p>
+<ul>
+<li>不用额外贴纸或印刷，PCB 出厂自带图案</li>
+<li>图案和 LED 位置天然对齐（它们在同一个设计文件里）</li>
+<li>底面还能顺便做灯光的漫反射</li>
+</ul>
+<p>上面那行 <code>The Timeline of Shanghai City Skyline</code> 和 90&#x2F;95&#x2F;00&#x2F;05&#x2F;10&#x2F;15&#x2F;20&#x2F;25 的年份刻度，就是丝印直接印上去的。</p>
+<p><img src="/posts/pin-campus-book/08-bund-480x360.jpg" srcset="/img/loading.gif" lazyload alt="外滩实拍" loading="lazy"></p>
+<p>带着打样的板子去外滩拍了一组图——左边是灯板试装，右边是主控板背面（能看到 <code>ForePhysics / InterStudio</code> 和校徽）。</p>
+<h3 id="成品的样子"><a href="#成品的样子" class="headerlink" title="成品的样子"></a>成品的样子</h3><p><img src="/posts/pin-campus-book/01-main-board-480x396.jpg" srcset="/img/loading.gif" lazyload alt="成品主控板" loading="lazy"></p>
+<p>第一阶段的主控板（Pin City Book）：白色板、丝印是校徽 + <code>ShanghaiTech InterStudio</code>，板上有 ESP32 模组、0.96 寸 OLED、LiPo 充电、触摸区、震动马达、RGB 灯和 USB-C。屏幕上那行 <code>CHOOSE_COLOR / COLOR R=3 K=0.3</code> 是调色界面，<code>GPS no fix</code> 是室内常态。</p>
+<h3 id="比赛：DIIS-48-小时"><a href="#比赛：DIIS-48-小时" class="headerlink" title="比赛：DIIS 48 小时"></a>比赛：DIIS 48 小时</h3><p>2025 年 3 月，带着这个项目去打了 <strong>DIIS 48h「未来生活硬件挑战」创客松</strong>，拿了<strong>二等奖</strong>。</p>
+<p>同一个比赛里我还参与了另一个作品——<strong>天气灯</strong>的比赛周边版本：</p>
+<p><img src="/posts/pin-campus-book/10-diis-480x360.jpg" srcset="/img/loading.gif" lazyload alt="天气灯（比赛周边版）" loading="lazy"></p>
+<p>一个小方块，四周是 PCB 做的发光边框，中间是亚克力面板。面板上印的是比赛的名字和甲方——<strong>D.Transformer 孵化器</strong>（由高瓴资本与上海创新创意设计研究院共同建设）。这个作品在同一场比赛里拿了<strong>三等奖</strong>。</p>
+<p><img src="/posts/pin-campus-book/11-promo-480x273.jpg" srcset="/img/loading.gif" lazyload alt="比赛视觉" loading="lazy"></p>
+<p>这张 <code>Pin City Book / ForePhysics from ShanghaiTech</code> 是<strong>比赛投稿用的视觉</strong>，不是最终产品的宣传图。</p>
+<p><img src="/posts/pin-campus-book/09-parts-box-480x640.jpg" srcset="/img/loading.gif" lazyload alt="我的嵌入式工具箱" loading="lazy"></p>
+<p>备件箱——其实是我自己的<strong>嵌入式工具箱</strong>：常用的开发板、测试仪、示波器、ST-Link、逻辑分析仪、杜邦线全在里面。</p>
+<h2 id="第二阶段：把-FPC-换成直插模块"><a href="#第二阶段：把-FPC-换成直插模块" class="headerlink" title="第二阶段：把 FPC 换成直插模块"></a>第二阶段：把 FPC 换成直插模块</h2><p><code>Pin City Book</code> 用 FPC 排线连接，实际装配下来问题很明显：</p>
+<ul>
+<li>FPC 要插进 ZIF 座，<strong>翻折方向和角度都挑</strong>，非硬件专业的同学很容易插反或插歪</li>
+<li>排线有插拔寿命，反复装拆容易断</li>
+<li>一条线插坏，整块板就报废</li>
+</ul>
+<p>所以 <code>Pin Campus Book</code> 把整块板拆成了<strong>几个可直插的模块</strong>，连接方式换成 <strong>1.27 mm 间距的贴片（SMT）连接器</strong>：</p>
+<p><img src="/posts/pin-campus-book/13-modules-480x360.jpg" srcset="/img/loading.gif" lazyload alt="模块化面板" loading="lazy"></p>
+<p>一块基板上装着六个模块，每个都有丝印标识：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CONTROL</code> 主控模块</td>
+<td>逻辑与灯控</td>
+</tr>
+<tr>
+<td><code>MOTION</code> 体感模块</td>
+<td>姿态控制</td>
+</tr>
+<tr>
+<td><code>NFC</code> 通讯模块</td>
+<td>手机碰一碰</td>
+</tr>
+<tr>
+<td><code>POWER</code> 电源模块</td>
+<td>供电与充电</td>
+</tr>
+<tr>
+<td>中间装饰模块</td>
+<td>dummy装饰用</td>
+</tr>
+<tr>
+<td>左下角</td>
+<td>触摸控制模块</td>
+</tr>
+</tbody></table>
+<p><img src="/posts/pin-campus-book/14-module-detail-480x360.jpg" srcset="/img/loading.gif" lazyload alt="模块细节" loading="lazy"></p>
+<p>每个模块左上角还能看到几条<strong>蛇形走线</strong>——那是设计上的小心思，用来配合外观（同时也真的能当装饰）。</p>
+<p><img src="/posts/pin-campus-book/15-modules-hand-480x360.jpg" srcset="/img/loading.gif" lazyload alt="手持" loading="lazy"></p>
+<p><strong>直插的好处是装配门槛断崖式下降</strong>：对准、往下压，就完事了。原来「FPC 怎么插」需要培训，现在谁都能装。</p>
+<blockquote>
+<p>这一步改动看着简单，但它决定了这个项目能不能量产——毕竟要给几百个新生做礼物，装配不能依赖熟练工。</p>
+</blockquote>
+<h2 id="第三阶段：量产"><a href="#第三阶段：量产" class="headerlink" title="第三阶段：量产"></a>第三阶段：量产</h2><p>订单截图（板厂下单记录）：</p>
+<p><img src="/posts/pin-campus-book/17-orders-480x295.jpg" srcset="/img/loading.gif" lazyload alt="PCB 订单" loading="lazy"></p>
+<p><img src="/posts/pin-campus-book/18-smt-orders-480x358.jpg" srcset="/img/loading.gif" lazyload alt="SMT 订单" loading="lazy"></p>
+<p>几个关键数字：</p>
+<ul>
+<li>主订单：<strong>双面板 600 片，白色板、有铅喷锡</strong>，¥13024.65</li>
+<li>基板 100 片 ¥5929.77、另一批 150 片 ¥1967.73</li>
+<li>SMT 贴片：「总板 600 片」¥11060.22、「基板 100 片」¥3959.45</li>
+<li>文件名都是 <code>【文旅】录取通知书_总板 / 基板 / 电源 / 触膜_2025xxxx</code>，按模块分开下单</li>
+</ul>
+<p>板子回来之后还有一堆手工作业：</p>
+<p><img src="/posts/pin-campus-book/19-soldering-480x374.jpg" srcset="/img/loading.gif" lazyload alt="手工焊接" loading="lazy"></p>
+<p>用镊子补焊那些贴片机不好处理的件（图里同学的脸我打码了）。这一步就是项目主页说的「仍有部分需要手工焊接，细间距焊盘要专心致志，焊完做拉伸测试避免虚焊」。</p>
+<p><img src="/posts/pin-campus-book/20-flashing-480x360.jpg" srcset="/img/loading.gif" lazyload alt="批量烧录" loading="lazy"></p>
+<p><strong>批量烧录台</strong>：一堆 USB 线同时插着，每根线下面一块板子。这就是项目主页里提到的「基于乐鑫的烧录工具二次开发了一套批量烧录工具」——单块烧太慢，几百块板子必须并着来。</p>
+<p><img src="/posts/pin-campus-book/16-laser-480x360.jpg" srcset="/img/loading.gif" lazyload alt="激光加工" loading="lazy"></p>
+<p>另外还有激光工位，负责制作亚克力层与建筑模型。</p>
+<h2 id="最终版本：校园探索版进了录取通知书"><a href="#最终版本：校园探索版进了录取通知书" class="headerlink" title="最终版本：校园探索版进了录取通知书"></a>最终版本：校园探索版进了录取通知书</h2><p>再往后，团队和学校合作把内容扩成了<strong>校园探索版本</strong>——从「看校园」变成「走校园」，真的跟着板子去校园里走一圈。这个版本最后作为录取通知书的一部分发出。</p>
+<h2 id="固件里留下的几条踩坑记"><a href="#固件里留下的几条踩坑记" class="headerlink" title="固件里留下的几条踩坑记"></a>固件里留下的几条踩坑记</h2><p>固件仓库里还留着几条很实用的经验，我到现在还在用：</p>
+<blockquote>
+<p>如果哪颗端口的指示灯默认亮着，说明 <strong>ESP32 有引脚没焊好</strong>——加焊能解决很多问题。</p>
+<p>Adafruit 的库如果引入了 SSD1306 &#x2F; GFX 却没用到，会直接把 <code>busio</code> 爆掉；改用 i2c-dev 的通用库、先初始化 Wire 和 I²C 再引入 Adafruit 的库就不会报错。</p>
+</blockquote>
+<h2 id="复盘"><a href="#复盘" class="headerlink" title="复盘"></a>复盘</h2><p>这是我加入社团后的第一个正式任务，也是第一个真正走到量产的项目。收获主要在三件事上：</p>
+<ol>
+<li><strong>「跑不通」通常不是一个问题，而是一串问题。</strong> 串口接反、PWM 短路、GPS 在室内没信号——三个完全不同的原因，只能一个个排除。</li>
+<li><strong>示波器比想象力可靠。</strong> 之前几版一直没跑通，很大程度上是因为一直靠「猜」。</li>
+<li><strong>量产会重新定义「好设计」。</strong> FPC 在实验室里能用，但要几百个人自己装配就是灾难；换成直插模块之后装配门槛下来了，代价是板子变复杂。<strong>能装起来的才是好设计。</strong></li>
+</ol>
+<p>如果后面还要做类似的批量装置，我会在<strong>第一版就留出测试点和烧录口</strong>，并且在选择连接器时先问一句：<strong>装配的人是新手还是熟练工？</strong></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/PCB/" class="category-chain-item">PCB</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>[PCB] Pin Campus Book：把校园做进录取通知书</div>
+      <div>https://wzqvip.github.io/posts/pin-campus-book/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2024年12月11日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/intel-be200-wifi-7/" title="Intel BE200网卡连接WiFi-7.">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Intel BE200网卡连接WiFi-7.</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/%E7%BE%A4%E6%99%96%E6%97%A7%E7%89%88%E6%9C%AC%E5%A5%97%E4%BB%B6%E5%AD%98%E6%A1%A3-6.2.3/" title="群晖旧版本套件存档-6.2.3">
+                        <span class="hidden-mobile">群晖旧版本套件存档-6.2.3</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
