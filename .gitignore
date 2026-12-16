@@ -24,3 +24,7 @@ npm-debug.log*
 
 # tools 下的本地依赖（pcb-render 需要 pcb-stackup）
 tools/node_modules/
+
+# ---- 外部仓库同步生成的文章（tools/sync-external-posts.mjs，构建时生成） ----
+# 正文在各自仓库里改，这里的文件每次构建都会被覆盖
+source/_posts/uv-k6-us-notes.md

@@ -1,0 +1,18 @@
+{
+  "$comment": "外部仓库同步文章。tools/sync-external-posts.mjs 在构建前读取本文件，把每个仓库的 Markdown 拉下来生成 source/_posts/<slug>.md（该文件已 gitignore，不要手改）。要改正文请去对应仓库改。",
+  "posts": [
+    {
+      "slug": "uv-k6-us-notes",
+      "repo": "wzqvip/uv-k6-us-notes",
+      "branch": "main",
+      "path": "README.md",
+      "front_matter": {
+        "title": "UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道",
+        "date": "2026-12-16 14:00:00",
+        "categories": [["Hardware"]],
+        "tags": ["无线电", "UV-K6", "F4HWN", "CHIRP"],
+        "description": "泉盛 UV-K6（2025 新批次）在美国车载使用的折腾心得：先备份校准，刷 F4HWN Bandscope 版，再用 CHIRP 写入 NOAA / CB / MURS / FRS 信道表。本文自动同步自 GitHub 仓库 README。"
+      }
+    }
+  ]
+}

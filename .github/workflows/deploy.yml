@@ -9,6 +9,13 @@ on:
       - main
   # 允许在仓库的 Actions 页面手动点按钮重新部署（排查问题时很有用）
   workflow_dispatch:
+  # 外部仓库（见 external-posts.json）更新时，由那边的 workflow 发
+  # repository_dispatch 过来立即重建；需要那边配一个能写本仓库的 token
+  repository_dispatch:
+    types: [external-post-updated]
+  # 兜底：每天重建一次，没配 token 也能在一天内同步外部文章
+  schedule:
+    - cron: '23 10 * * *' # UTC 10:23 = 北京时间 18:23
 
 # =============================================================================
 #  GITHUB_TOKEN 权限
@@ -58,6 +65,13 @@ jobs:
             # 万一 lock 文件没提交（例如只在网页端改了 package.json），也能兜底
             npm install --no-audit --no-fund
           fi
+
+      - name: Sync external posts
+        # 把 external-posts.json 里列的仓库 README 拉成 source/_posts/<slug>.md；
+        # 单篇失败只打 warning，不影响其他文章部署
+        run: node tools/sync-external-posts.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate static files
         run: npx hexo generate
