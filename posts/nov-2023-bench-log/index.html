@@ -1,0 +1,1033 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="折腾完有点意思、却撑不起一篇文章的都扔在这儿：T480 外接 3080、铝型材自搓开放式机箱、X99 裸板、PiKVM、报废 MacBook 改迷你主机、199 的 PLX 卡、几块钱一根的傲腾、NUC 拆机与万兆改造、LattePanda Alpha 的两个版本">
+<meta property="og:type" content="article">
+<meta property="og:title" content="杂谈">
+<meta property="og:url" content="https://wzqvip.github.io/posts/nov-2023-bench-log/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="折腾完有点意思、却撑不起一篇文章的都扔在这儿：T480 外接 3080、铝型材自搓开放式机箱、X99 裸板、PiKVM、报废 MacBook 改迷你主机、199 的 PLX 卡、几块钱一根的傲腾、NUC 拆机与万兆改造、LattePanda Alpha 的两个版本">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wzqvip.github.io/posts/nov-2023-bench-log/01-bench.jpg">
+<meta property="article:published_time" content="2023-11-01T04:00:00.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="Homelab">
+<meta property="article:tag" content="PVE">
+<meta property="article:tag" content="Teardown">
+<meta property="article:tag" content="塔可">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="拆解">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="群晖">
+<meta property="article:tag" content="随记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wzqvip.github.io/posts/nov-2023-bench-log/01-bench.jpg">
+  
+  
+  
+  <title>杂谈 - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="杂谈"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2023-11-01 12:00" pubdate>
+          2023年11月1日 中午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">杂谈</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="杂谈"><a href="#杂谈" class="headerlink" title="杂谈"></a>杂谈</h1><p>桌面上经常没有一台「完整的电脑」——全是拆开的板子、外接的显卡、和一堆不知道能不能开机的组合。</p>
+<p><strong>这里放一些不值得单独开一篇的东西</strong>：折腾完有点意思、但撑不起一篇文章的，都在这儿简单带过。</p>
+<p><a href="01-bench.jpg"><img src="/posts/nov-2023-bench-log/01-bench-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>两块主板摊在桌上，各接一张显卡，白色编织线是电源的模组线。左边是 T480，左下角是PiKVM。这是一段时间的测试平台。</p>
+<h2 id="一、给-T480-外接一张-3080"><a href="#一、给-T480-外接一张-3080" class="headerlink" title="一、给 T480 外接一张 3080"></a>一、给 T480 外接一张 3080</h2><p>T480 是我很喜欢的一台机器（后面专门写过 <a href="/posts/framework-laptop-13/">Framework</a> 那篇，T480 是它的前任）。它有一个隐藏技能：<strong>雷电 3 是全功能的</strong>，所以能直接接外接显卡。</p>
+<p>先用一张 <strong>GTX 1080 Ti</strong> 试水：</p>
+<p><a href="02-1080ti.jpg"><img src="/posts/nov-2023-bench-log/02-1080ti-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>1080 Ti 立着插在一块硬盘盒+转接板上，底下是一个 80 PLUS 的 ATX 电源。这种「抬棺式」接法在挖矿年代很常见，拿来测显卡特别方便。</p>
+<p><a href="03-1080ti-tb.jpg"><img src="/posts/nov-2023-bench-log/03-1080ti-tb-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>接上 T480，系统能认出显卡，也能装驱动。</p>
+<p>然后换成了 <strong>RTX 3080</strong>：</p>
+<p><a href="06-tb.jpg"><img src="/posts/nov-2023-bench-log/06-tb-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>设备管理器里能看到 <code>Intel JHL 6540</code> 的雷电控制器，下面挂着一个 PCIe 设备——这就是外接显卡。</p>
+<p><a href="07-3dmark.jpg"><img src="/posts/nov-2023-bench-log/07-3dmark-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p><strong>3DMark Time Spy：8196 分</strong>（Graphics 10951、CPU 3380）。T480 的 i5 双核拖后腿，但图形分已经接近桌面级 3080 的七成左右——对一台 2018 年的商务本来说，这个数字相当炸裂。</p>
+<p>代价也明显：<strong>CPU 成了绝对瓶颈</strong>；而且 T480 的<strong>雷电口带宽只有 20G</strong>（不是满速 40G，只跑到 PCIe x2 那一档），传输带宽和延迟都会影响帧数稳定性。</p>
+<h3 id="顺带：把这台-T480-也改了两处"><a href="#顺带：把这台-T480-也改了两处" class="headerlink" title="顺带：把这台 T480 也改了两处"></a>顺带：把这台 T480 也改了两处</h3><p>既然它这么能折腾，顺手升级了一下。</p>
+<p><strong>① 触控板换成 X1 Carbon 的玻璃触控板</strong></p>
+<p>T480 原装是<strong>类肤涂层</strong>的触控板——手感发涩，用久了还会被磨得发亮、留下指纹。X1 Carbon 的<strong>玻璃触控板</strong>尺寸和接口都对得上，可以直接换上去。</p>
+<p><a href="16-trackpad.jpg"><img src="/posts/nov-2023-bench-log/16-trackpad-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>换成玻璃之后手感提升了非常多，滑动起来是「滑」而不是「蹭」。加上红色的按键边框，视觉上也更像一台正经的 ThinkPad。</p>
+<p><strong>② 2.5 寸 SATA 位改成 M.2</strong></p>
+<p>T480 原配是 2.5 寸 SATA 硬盘位：</p>
+<p><a href="17-sata.jpg"><img src="/posts/nov-2023-bench-log/17-sata-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>两块 2.5 寸 SATA 固态拆出来，换成 M.2：</p>
+<p><a href="18-adapter.jpg"><img src="/posts/nov-2023-bench-log/18-adapter-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>用一块转接件就能把 M.2 装进 2.5 寸位，螺丝孔对得上，空间也刚好。</p>
+<p><a href="19-m2.jpg"><img src="/posts/nov-2023-bench-log/19-m2-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>装进去的是 <strong>Intel Optane Memory H10</strong>（M.2 2280），直接躺进原来的硬盘仓。这样一台 T480 就有了 NVMe 的速度，还不用拆主板。</p>
+<p><a href="15-bottom.jpg"><img src="/posts/nov-2023-bench-log/15-bottom-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>底盖上有两块快拆盖板，下面就是电池和硬盘位——T480 这一代的可维护性是真的好，换个硬盘不用拆整机。</p>
+<h2 id="二、铝型材-亚克力：自己搓个机箱"><a href="#二、铝型材-亚克力：自己搓个机箱" class="headerlink" title="二、铝型材 + 亚克力：自己搓个机箱"></a>二、铝型材 + 亚克力：自己搓个机箱</h2><p>外接显卡总不能一直裸着躺在桌上，于是用<strong>铝型材 + 亚克力板</strong>自己做了个开放式机箱。</p>
+<p><a href="05-case.jpg"><img src="/posts/nov-2023-bench-log/05-case-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>原理很简单：铝型材做骨架，亚克力做侧板，<strong>主板靠铜柱架在底板上</strong>，显卡用 PCIe 转接线横放。整机没有一个螺丝是专用的，全是 M3 和角码。</p>
+<p>这种机箱的好处是<strong>散热极好、改起来随便</strong>；坏处是<strong>没有任何防尘和防电磁</strong>，而且重。</p>
+<h2 id="三、裸板测试台"><a href="#三、裸板测试台" class="headerlink" title="三、裸板测试台"></a>三、裸板测试台</h2><p>裸板是这儿的常客。</p>
+<p>先是一块<strong>矿板</strong>——i3 二还是四代的平台：</p>
+<p><a href="04-mining-board.jpg"><img src="/posts/nov-2023-bench-log/04-mining-board-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>它的特征很典型：<strong>六条 PCIe 插槽</strong>，CPU 一侧是<strong>被动散热</strong>（只有一块铝，没有风扇）。这种板子当年就是为挖矿设计的——CPU 只要能亮机，预算全压在 PCIe 插槽和供电上；六条槽插满显卡，就是一台矿机。</p>
+<p>显卡同样走转接线，前面还挂了一块网卡。桌子下面是装机常用的彩色鼠标垫。</p>
+<p>另一块是 X99：</p>
+<p><a href="08-x99-box.jpg"><img src="/posts/nov-2023-bench-log/08-x99-box-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>板子直接架在 <strong>GIGABYTE Z690</strong> 的包装盒上——测试台的标准操作：能通电、不短路就行。</p>
+<h3 id="LattePanda-Alpha：两个版本的差别"><a href="#LattePanda-Alpha：两个版本的差别" class="headerlink" title="LattePanda Alpha：两个版本的差别"></a>LattePanda Alpha：两个版本的差别</h3><p><a href="24-lattepanda.jpg"><img src="/posts/nov-2023-bench-log/24-lattepanda-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>这块是 <strong>LattePanda Alpha</strong>（丝印写着 <code>MODEL: Alpha</code>、<code>CPU: M3-7Y30</code>、<code>RAM: 8GB</code>）。一张巴掌大的 x86 主板：三路 USB 3.0、HDMI + DP + USB-C、两边各排一排 GPIO，供电是一路 DC 加一路 USB-C PD。</p>
+<p><a href="27-lp-gpio.jpg"><img src="/posts/nov-2023-bench-log/27-lp-gpio-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>GPIO 那两排连丝印都做得很清楚——左边是 GPIO 复用、右边直接标了 <code>12V / 5V / USB / RS232 / I2C / 3.3V / PWM</code>，想接什么看板上印的就行，不用翻文档。</p>
+<p><a href="25-lp-cpu.jpg"><img src="/posts/nov-2023-bench-log/25-lp-cpu-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>CPU 特写：<code>M3-7Y30</code> 加海力士的 LPDDR3。<strong>注意中间偏左那块空着的方形焊盘</strong>——那是 eMMC 的位置，这块板子没贴。</p>
+<p>手上这两块板子有个细节差别：<strong>一块的 eMMC 位是空焊盘（留着封装没贴片），另一块连封装都没有。</strong> 按型号说，Alpha 有带 64 GB eMMC 的版本和不带的版本；不过我记得不带焊盘那块有配 eMMC 的，所以到底是谁记错了，也说不定。</p>
+<p><a href="26-lp-wifi.jpg"><img src="/posts/nov-2023-bench-log/26-lp-wifi-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>无线网卡是 Intel <strong>3165D2W</strong>（802.11ac 2×2 + 蓝牙），两根天线用 IPEX 扣上去。</p>
+<p><a href="28-lp-power.jpg"><img src="/posts/nov-2023-bench-log/28-lp-power-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>装上散热片和风扇，接 <strong>POWER-Z</strong> 表看：PD3.0 协商到 <strong>5 V</strong>，电流 0.12 A、功率 <strong>0.6 W</strong>——这会儿就是待机状态，整块板子几乎不发热。</p>
+<p>还有一台机箱里塞了两张卡的：</p>
+<p><a href="10-dual-gpu.jpg"><img src="/posts/nov-2023-bench-log/10-dual-gpu-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<h3 id="顺手说下工具"><a href="#顺手说下工具" class="headerlink" title="顺手说下工具"></a>顺手说下工具</h3><p>裸板折腾多了，最常拿在手里的其实是螺丝刀。</p>
+<p><a href="11-screwdrivers.jpg"><img src="/posts/nov-2023-bench-log/11-screwdrivers-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>这两把是 <strong>LTT × 猫头鹰</strong> 的联名款，出了两种配色——深棕（LTT 的标志色）和 Noctua 的米白 &#x2F; 咖啡。盒子是同一套模具，翻盖里印着批头排布，附的卡上把 PHILLIPS &#x2F; METRIC HEX &#x2F; IMPERIAL HEX &#x2F; TORX &#x2F; SPECIALTY 都列了出来。</p>
+<p>拧裸板、装机箱、拆电源，一把够用。<strong>好用的螺丝刀比很多「升级件」更能提升装机体验</strong>——手柄不打滑、批头不晃，拧几十颗螺丝下来手不累。</p>
+<h2 id="四、树莓派-PiKVM"><a href="#四、树莓派-PiKVM" class="headerlink" title="四、树莓派 + PiKVM"></a>四、树莓派 + PiKVM</h2><p>那块树莓派是用来做 <strong>PiKVM</strong> 的——远程控制另一台机器的方案：HDMI 采卡 + USB 模拟键鼠。</p>
+<p><a href="09-pi.jpg"><img src="/posts/nov-2023-bench-log/09-pi-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>两块板子，一块装上散热片和 SD 卡进了外壳，一块还是裸板。</p>
+<p><a href="12-pikvm.jpg"><img src="/posts/nov-2023-bench-log/12-pikvm-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>小 OLED 上显示的是 <code>pikvm</code>、运行时长和 <strong>温度 45.6 ℃</strong>。这种小屏幕做状态显示比看日志直观多了。</p>
+<p>当然也有翻车的时候：</p>
+<p><a href="11-boot.jpg"><img src="/posts/nov-2023-bench-log/11-boot-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p><code>Reboot and Select proper Boot device</code> —— 装系统&#x2F;换盘时最常见的报错，配上满地乱线，很符合这儿的画风。</p>
+<h2 id="五、最后：把一台摔坏的-12-寸-MacBook-改成迷你主机"><a href="#五、最后：把一台摔坏的-12-寸-MacBook-改成迷你主机" class="headerlink" title="五、最后：把一台摔坏的 12 寸 MacBook 改成迷你主机"></a>五、最后：把一台摔坏的 12 寸 MacBook 改成迷你主机</h2><p>别人摔坏了一台 <strong>12 寸 MacBook（m3-7Y30）</strong>，屏幕废了，但主板是好的。</p>
+<p>于是把主板拆出来，<strong>用 Kapton 胶带把整块板子包起来绝缘</strong>，再通过一个 USB-C 扩展坞接出 HDMI 和电源：</p>
+<p><a href="13-macbook.jpg"><img src="/posts/nov-2023-bench-log/13-macbook-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p><a href="14-macbook2.jpg"><img src="/posts/nov-2023-bench-log/14-macbook2-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>这样它就是一台<strong>无风扇、只有一个 USB-C 口</strong>的迷你主机——插上坞就是台式机，拔掉就是一块板子。</p>
+<p>m3-7Y30 的性能放在今天只能算能打字上网，但「用一块报废笔记本的主板做出一台电脑」这件事本身就足够好玩。</p>
+<h2 id="六、199-块的-PLX-扩展卡-几块钱一根的傲腾"><a href="#六、199-块的-PLX-扩展卡-几块钱一根的傲腾" class="headerlink" title="六、199 块的 PLX 扩展卡 + 几块钱一根的傲腾"></a>六、199 块的 PLX 扩展卡 + 几块钱一根的傲腾</h2><p><a href="12-plx-card.jpg"><img src="/posts/nov-2023-bench-log/12-plx-card-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>这张卡的全名是 <strong>PCIe x8 4-Port NVMe M.2 SSD Adapter</strong>——把一条 PCIe x8 用 <strong>PLX 交换芯片</strong>拆成四路 x4，各接一块 M.2。芯片上压了个小散热片配一把 40 mm 风扇，就是右边那块。</p>
+<p><strong>当时 199 一张</strong>，便宜到不像话。正经的 PLX 拆分卡通常要上千，这个价格基本等于买芯片送板子。</p>
+<p><a href="13-plx-label.jpg"><img src="/posts/nov-2023-bench-log/13-plx-label-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>型号 <code>LRNV9524-4I</code>。</p>
+<h3 id="掉电容，补齐"><a href="#掉电容，补齐" class="headerlink" title="掉电容，补齐"></a>掉电容，补齐</h3><p><a href="15-missing-caps.jpg"><img src="/posts/nov-2023-bench-log/15-missing-caps-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>到手先检查一遍——<strong>掉了几颗电容</strong>，就是照片中间那些空着的焊盘。这种便宜的二手卡很常见：运输磕碰、或者上家拆的时候带掉的。</p>
+<p>补完就能正常跑。<strong>这也是买便宜货的固定流程：先目检，再上电。</strong></p>
+<p><a href="14-plx-hand.jpg"><img src="/posts/nov-2023-bench-log/14-plx-hand-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>插上一根先试。</p>
+<h3 id="一堆-16-GB-的傲腾"><a href="#一堆-16-GB-的傲腾" class="headerlink" title="一堆 16 GB 的傲腾"></a>一堆 16 GB 的傲腾</h3><p><a href="16-four-optane.jpg"><img src="/posts/nov-2023-bench-log/16-four-optane-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>四路插满，全部是 <strong>Intel Optane（傲腾）16 GB</strong> 的 M.2 条子（Optane Memory M10，3D XPoint 颗粒）。</p>
+<p>这玩意儿在国内是「清库存」级别的价格——<strong>几块钱一根</strong>。16 GB 装系统不够用，但胜在<strong>延迟极低</strong>：</p>
+<ul>
+<li>拿来组 <strong>RAID0</strong> 做缓存盘 &#x2F; 临时盘，读写延迟比 NAND 低一个量级</li>
+<li>或者塞进 NUC、小主机当系统盘（写寿命也远好于普通 NAND）</li>
+</ul>
+<p><a href="17-plx-stand.jpg"><img src="/posts/nov-2023-bench-log/17-plx-stand-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>上机之前先在亚克力的开放式支架上裸测，四颗绿灯亮起来就说明四路都认到了。</p>
+<p><a href="19-mobo.jpg"><img src="/posts/nov-2023-bench-log/19-mobo-480x360.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>普通主板上也能直接插——三条傲腾占着 M.2 槽，上面就是那条 PCIe x16。</p>
+<h3 id="顺带拆了台-Intel-NUC"><a href="#顺带拆了台-Intel-NUC" class="headerlink" title="顺带拆了台 Intel NUC"></a>顺带拆了台 Intel NUC</h3><p><a href="18-nuc.jpg"><img src="/posts/nov-2023-bench-log/18-nuc-480x640.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>同一批里还有一台 <strong>Intel NUC</strong>。拆开看：两条 M.2 槽上也都是傲腾（还贴着橙色的导热垫），配一条三星的 DDR4 SODIMM 和笔记本式的涡轮风扇散热器。</p>
+<p><a href="21-nuc-board.jpg"><img src="/posts/nov-2023-bench-log/21-nuc-board-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>主板拆出来的样子：<strong>CPU 是直接焊在板上的</strong>（BGA），靠两条铜热管把热导到一块铜板，再用一把 5 V 的小涡轮风扇吹出去。NUC 就是这么把体积省下来的——没有 CPU 插座、没有塔式散热器，热管就是它的「散热器」。</p>
+<p><a href="22-nuc-power.jpg"><img src="/posts/nov-2023-bench-log/22-nuc-power-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>拿 <strong>POWER-Z</strong> 表看着输入：<strong>19.937 V</strong>，待机电流小到几乎读不出来。</p>
+<p><a href="23-nuc-case.jpg"><img src="/posts/nov-2023-bench-log/23-nuc-case-480x417.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>装回机箱——顶盖上那只骷髅是这一代 NUC 的标志性图案。黑色冲孔网 + 一点点厚度，NUC 的外壳基本就是这个思路：<strong>把进风面积做到最大</strong>。</p>
+<h3 id="顺带给-NUC-加万兆：560FLR-SFP-FlexibleLOM-转接"><a href="#顺带给-NUC-加万兆：560FLR-SFP-FlexibleLOM-转接" class="headerlink" title="顺带给 NUC 加万兆：560FLR-SFP+ + FlexibleLOM 转接"></a>顺带给 NUC 加万兆：560FLR-SFP+ + FlexibleLOM 转接</h3><p><a href="20-flexlom.jpg"><img src="/posts/nov-2023-bench-log/20-flexlom-360x480.jpg" srcset="/img/loading.gif" lazyload loading="lazy"></a></p>
+<p>这张网卡是 HP 的 <strong>560FLR-SFP+</strong>，双 SFP+ 万兆。它用的不是普通 PCIe 插槽，而是 <strong>FlexibleLOM</strong>——HP 服务器上那种插在主板侧边的专用接口，普通机器根本没地方塞。</p>
+<p>所以要两层转接：</p>
+<ol>
+<li><strong><code>PCIe x8 to FlexibleLOM</code> 转接板</strong>（中间那块黑卡，丝印就是这个）</li>
+<li>底下还有一块 <strong>M.2 转 PCIe 的小板</strong>，从 NUC 的 M.2 槽把 PCIe 引出来</li>
+</ol>
+<p>链路是：<strong>NUC 的 M.2 → M.2 转 PCIe → FlexibleLOM 转接 → 560FLR-SFP+</strong>。</p>
+<p>卡本身是被动散热的（服务器靠机箱风道），这上面加了一把 40 mm 风扇 + 铝鳍片，红线接到转接板的白色插座上取电。旁边那束黄黑红的线是给整套补的 12 V。</p>
+<p>装完这台 NUC 就有了<strong>双口万兆</strong>——一个巴掌大的机器，干起了当年只有服务器才干的活。</p>
+<blockquote>
+<p>那时候的乐趣其实很朴素：<strong>用极低的价格，把一堆「过时」的硬件拼出能跑的东西。</strong> 199 的 PLX 卡 + 几块钱一根的傲腾，组合出来的东西性能不高，但每一分钱都花得很值。</p>
+</blockquote>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>这些事单独拎出来都撑不起一篇，但合在一起能看出点东西：</p>
+<ul>
+<li><strong>雷电外接显卡</strong>在商务本上是真的能用，但 CPU 会和显卡抢带宽</li>
+<li><strong>自己搓机箱</strong>比买机箱便宜得多，代价是没有防尘和EMI</li>
+<li><strong>PiKVM</strong> 是一台被严重低估的工具，远程开机能救命</li>
+<li><strong>报废笔记本的主板</strong>其实还很有价值，尤其是那种「只坏屏幕」的</li>
+</ul>
+<p>这些配件大部分后来又拆散了，流向别的机器。折腾的常态大概就是这样——<strong>没有终点，只有下一个组合</strong>。以后再有「不值得写一篇」的小东西，也往这儿塞。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Misc/" class="category-chain-item">Misc</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>杂谈</div>
+      <div>https://wzqvip.github.io/posts/nov-2023-bench-log/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2023年11月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/framework-laptop-13/" title="又爱又恨的一台：Framework Laptop 13">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">又爱又恨的一台：Framework Laptop 13</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/portable-e5-rx580/" title="提桶跑路机：E5-2666 V3 + RX580">
+                        <span class="hidden-mobile">提桶跑路机：E5-2666 V3 + RX580</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

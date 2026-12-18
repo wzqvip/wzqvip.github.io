@@ -1,0 +1,1002 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="银欣 SG13 里塞进 i7-13700HX 转接板、16T 机械盘和 EVGA 2080Ti：一台尺寸刚好、空间利用率拉满的高性能 ALL IN ONE NAS，装飞牛跑相册 AI 识别、媒体库和转码">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Hardware] 高性能 ALL IN ONE NAS：13700HX 转接板 + SG13">
+<meta property="og:url" content="https://wzqvip.github.io/posts/nas-allinone-sg13/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="银欣 SG13 里塞进 i7-13700HX 转接板、16T 机械盘和 EVGA 2080Ti：一台尺寸刚好、空间利用率拉满的高性能 ALL IN ONE NAS，装飞牛跑相册 AI 识别、媒体库和转码">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wzqvip.github.io/posts/nas-allinone-sg13/13-sg13-can.jpg">
+<meta property="article:published_time" content="2025-04-12T04:00:00.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="Homelab">
+<meta property="article:tag" content="PVE">
+<meta property="article:tag" content="Teardown">
+<meta property="article:tag" content="塔可">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="拆解">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="群晖">
+<meta property="article:tag" content="随记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wzqvip.github.io/posts/nas-allinone-sg13/13-sg13-can.jpg">
+  
+  
+  
+  <title>[Hardware] 高性能 ALL IN ONE NAS：13700HX 转接板 + SG13 - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="[Hardware] 高性能 ALL IN ONE NAS：13700HX 转接板 + SG13"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-04-12 12:00" pubdate>
+          2025年4月12日 中午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          1.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          15 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">[Hardware] 高性能 ALL IN ONE NAS：13700HX 转接板 + SG13</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="高性能-ALL-IN-ONE-NAS：13700HX-转接板-SG13"><a href="#高性能-ALL-IN-ONE-NAS：13700HX-转接板-SG13" class="headerlink" title="高性能 ALL IN ONE NAS：13700HX 转接板 + SG13"></a>高性能 ALL IN ONE NAS：13700HX 转接板 + SG13</h1><p>我手上现在<strong>两台 NAS 同时在跑</strong>，分工很清楚：</p>
+<ul>
+<li><strong>八盘位那台</strong>（<a href="/posts/nas-hancun-l8/">瀚存见方 L8 + 5600G</a>，8 块 6T SAS）跑 TrueNAS，<strong>只做纯备份</strong></li>
+<li><strong>这台</strong>（银欣 SG13）跑飞牛，做<strong>媒体库 + 跑 AI</strong></li>
+</ul>
+<p>这台走的是<strong>性能路线</strong>——13.5 升的 ITX 小箱子里塞进桌面级的 CPU、一张 2080 Ti、和一块 16T 机械盘，机箱容积跟一罐可乐差不多高。</p>
+<p><img src="/posts/nas-allinone-sg13/13-sg13-can-480x360.jpg" srcset="/img/loading.gif" lazyload alt="和可乐罐比大小" loading="lazy"></p>
+<p>银欣 <strong>SilverStone Sugo SG13</strong>，13.5 升。旁边那罐可乐差不多是它的高度。</p>
+<h2 id="配置单"><a href="#配置单" class="headerlink" title="配置单"></a>配置单</h2><table>
+<thead>
+<tr>
+<th>件</th>
+<th>型号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td><strong>i7-13700HX</strong>（用转接板魔改到桌面端，Q1K3 是 Intel <strong>ES</strong> 的代号）</td>
+</tr>
+<tr>
+<td>主板</td>
+<td><strong>尔英幻翼 B760 ITX</strong></td>
+</tr>
+<tr>
+<td>显卡</td>
+<td><strong>EVGA RTX 2080 Ti</strong>（半透明外壳，从上一台 MoDT 拆下来的）</td>
+</tr>
+<tr>
+<td>硬盘</td>
+<td><strong>WD 16 TB</strong> 机械盘</td>
+</tr>
+<tr>
+<td>电源</td>
+<td><strong>海韵 Seasonic FOCUS</strong></td>
+</tr>
+<tr>
+<td>散热</td>
+<td><strong>利民 Frozen Magic 120 V2</strong></td>
+</tr>
+<tr>
+<td>机箱</td>
+<td><strong>银欣 Sugo SG13</strong></td>
+</tr>
+</tbody></table>
+<p>这套配置在纸面上挺离谱的：<strong>一颗笔记本 CPU、一张 250 W 级的显卡、一块 3.5 寸机械盘</strong>，全塞进 13.5 升。</p>
+<p><img src="/posts/nas-allinone-sg13/03-parts-480x360.jpg" srcset="/img/loading.gif" lazyload alt="配件摊开" loading="lazy"></p>
+<p>装之前先摊一遍：左边是 16T 的 WD 盘，中间是 ITX 主板，右边海韵电源，下面是 2080 Ti 和 120 水冷的冷排。</p>
+<h2 id="核心：把-13700HX-装到桌面主板上"><a href="#核心：把-13700HX-装到桌面主板上" class="headerlink" title="核心：把 13700HX 装到桌面主板上"></a>核心：把 13700HX 装到桌面主板上</h2><p>这台机器的灵魂是那块<strong>转接板</strong>。i7-13700HX 是 BGA 封装的移动版 CPU，正常情况焊死在笔记本主板上；转接板做的就是把它变成能插进 LGA1700 座的东西——<strong>用桌面主板的供电和散热去跑一颗移动版 CPU</strong>。</p>
+<p><img src="/posts/nas-allinone-sg13/01-cpu-480x360.jpg" srcset="/img/loading.gif" lazyload alt="CPU 装好的样子" loading="lazy"></p>
+<p>CPU 已经压进座上，旁边那一大片是主板的供电散热片。板上印着 <code>ERYING</code>（尔英）。</p>
+<p><img src="/02-adapter-480x360.jpg" srcset="/img/loading.gif" lazyload alt="转接板" loading="lazy"></p>
+<p>先说 <code>Q1K3</code> 是什么：它是 <strong>Intel ES（Engineering Sample，工程样品）的代号</strong>——量产前流给厂商测试的那批芯片。性能和正式版基本一致，但属于「没有官方保修、随时可能被 BIOS 拒之门外」的东西。</p>
+<p>所以这套组合是<strong>双重非官方</strong>：ES 芯片 + 转接板。能跑起来本身就是乐趣的一部分。</p>
+<p><img src="/posts/nas-allinone-sg13/02-adapter-480x344.jpg" srcset="/img/loading.gif" lazyload alt="转接板" loading="lazy"></p>
+<p>手上这片就是转接板本体——<strong>薄薄一层 PCB，上面带 CPU 的针脚转接</strong>。这种方案的好处是：移动版 CPU 的功耗墙低、单核性能又不差，配上桌面主板的供电和散热，能跑出比同价位桌面 U 更均衡的能效。</p>
+<blockquote>
+<p>这也是「MoDT」的另一种形态：上一台是把 MoDT 主板直接塞进 ITX 机箱，这一台是把<strong>移动 CPU 拆下来装到桌面主板上</strong>。</p>
+</blockquote>
+<h2 id="装进去：每一毫米都要算"><a href="#装进去：每一毫米都要算" class="headerlink" title="装进去：每一毫米都要算"></a>装进去：每一毫米都要算</h2><p>SG13 的经典布局是<strong>电源压在主板正上方</strong>，剩下的空间给显卡和 3.5 寸盘。这一步最考验的是「先装什么」：</p>
+<p><img src="/posts/nas-allinone-sg13/06-inside-480x640.jpg" srcset="/img/loading.gif" lazyload alt="内部" loading="lazy"></p>
+<p>主板、水冷冷头、显卡的供电线，全挤在同一个平面上。<strong>120 水冷</strong>在这里是刚需——13700HX 虽然功耗不高，但 SG13 的风道很差，风冷压不住。</p>
+<p><img src="/posts/nas-allinone-sg13/07-inside2-480x640.jpg" srcset="/img/loading.gif" lazyload alt="冷头与显卡" loading="lazy"></p>
+<p>利民 Frozen Magic 120 V2 的冷头，管子绕过去接顶部的冷排。右边就是 EVGA 2080 Ti。</p>
+<p><img src="/posts/nas-allinone-sg13/05-gpu-8pin-480x640.jpg" srcset="/img/loading.gif" lazyload alt="显卡供电特写" loading="lazy"></p>
+<p>2080 Ti 要<strong>双 8 pin</strong>，在 13.5 升里这两根线的走向基本是「贴着显卡背板走」——多一点长度都塞不进去。</p>
+<p><img src="/posts/nas-allinone-sg13/10-aio-480x360.jpg" srcset="/img/loading.gif" lazyload alt="顶部的冷排" loading="lazy"></p>
+<p>从上面看：冷排 + 一把风扇，占满了整个顶部。</p>
+<p><img src="/posts/nas-allinone-sg13/08-tight-480x640.jpg" srcset="/img/loading.gif" lazyload alt="走线" loading="lazy"></p>
+<p>内部的线基本是「能压多扁压多扁」。海韵那个电源的模组线偏硬，这一块花的时间比装主板还多。</p>
+<h2 id="装完的样子"><a href="#装完的样子" class="headerlink" title="装完的样子"></a>装完的样子</h2><p><img src="/posts/nas-allinone-sg13/11-built-480x360.jpg" srcset="/img/loading.gif" lazyload alt="装好" loading="lazy"></p>
+<p>合上前脸的样子：显卡的风扇正对着侧板网孔进风，冷排的风从上往下吹。<strong>显卡刚刚好放下</strong>——再长一厘米就进不去了。</p>
+<p><img src="/posts/nas-allinone-sg13/12-inside3-480x360.jpg" srcset="/img/loading.gif" lazyload alt="另一个角度" loading="lazy"></p>
+<p><img src="/posts/nas-allinone-sg13/09-psu-480x360.jpg" srcset="/img/loading.gif" lazyload alt="电源与背板" loading="lazy"></p>
+<p>海韵 FOCUS 从另一侧看更清楚：模组口全部朝内，线束从主板和电源之间的缝里穿过去。</p>
+<p><img src="/posts/nas-allinone-sg13/14-rear-480x360.jpg" srcset="/img/loading.gif" lazyload alt="后面板" loading="lazy"></p>
+<p>后面板：两根天线、显卡的挡板、以及主板的 I&#x2F;O。</p>
+<h2 id="拿来干什么：飞牛-ALL-IN-ONE"><a href="#拿来干什么：飞牛-ALL-IN-ONE" class="headerlink" title="拿来干什么：飞牛 ALL IN ONE"></a>拿来干什么：飞牛 ALL IN ONE</h2><p>这台机器装的是<strong>飞牛（fnOS）</strong>，当成 ALL IN ONE 用：</p>
+<ul>
+<li><strong>相册 AI 识别</strong>：人脸、场景、时间线自动归类——这块很吃 GPU</li>
+<li><strong>媒体库</strong>：电影、剧集的元数据刮削</li>
+<li><strong>转码</strong>：远程看片时实时转码，2080 Ti 的 NVENC 这时候才真正有用</li>
+<li>另外还有 16T 的机械盘当存储池</li>
+</ul>
+<p>为什么需要显卡：<strong>相册的 AI 识别和视频转码都是 GPU 活</strong>。纯 CPU 也能做，但慢到没有使用体验——2080 Ti 在这两件事上是降维打击。</p>
+<blockquote>
+<p>这就是「高性能 NAS」和「仓库 NAS」的区别：前者要<strong>能算</strong>，后者只要<strong>能存</strong>。</p>
+</blockquote>
+<p>所以两台机器并不是替代关系——<strong>八盘位那台负责「数据不能丢」，这台负责「数据要用起来」</strong>。备份和计算分开，各自都能配到最合适的硬件。</p>
+<h2 id="复盘"><a href="#复盘" class="headerlink" title="复盘"></a>复盘</h2><ol>
+<li><strong>空间利用率是这个机箱的全部意义。</strong> 13.5 升装下「桌面级性能 + 3.5 寸盘 + 独显」，比很多更大的机箱配置还高。</li>
+<li><strong>转接板方案值得一试。</strong> 移动版 CPU 的能效 + 桌面主板的扩展性，代价是要接受「非官方支持」的不确定性。</li>
+<li><strong>120 水冷是小机箱的解法。</strong> 在 SG13 这种风道里，塔式风冷基本没戏。</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Hardware/" class="category-chain-item">Hardware</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>[Hardware] 高性能 ALL IN ONE NAS：13700HX 转接板 + SG13</div>
+      <div>https://wzqvip.github.io/posts/nas-allinone-sg13/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年4月12日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/pcb-low-power-iot-coursework/" title="[PCB] 低功耗物联网课程作业：能量收集链路的一组实验板">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">[PCB] 低功耗物联网课程作业：能量收集链路的一组实验板</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/cloudflare-2025/" title="新版cloudflare 端口重定向教程 - 2025">
+                        <span class="hidden-mobile">新版cloudflare 端口重定向教程 - 2025</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

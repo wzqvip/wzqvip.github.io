@@ -1,0 +1,1100 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="塔可taco">
+  <meta name="keywords" content="塔可,随记,Homelab,拆解,Teardown,网络,PVE,群晖,嵌入式">
+  
+    <meta name="description" content="泉盛 UV-K6（2025 新批次）在美国车载使用的折腾心得：先备份校准，刷 F4HWN Bandscope 版，再用 CHIRP 写入 NOAA &#x2F; CB &#x2F; MURS &#x2F; FRS 信道表。本文自动同步自 GitHub 仓库 README。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道">
+<meta property="og:url" content="https://wzqvip.github.io/posts/uv-k6-us-notes/index.html">
+<meta property="og:site_name" content="塔可随记">
+<meta property="og:description" content="泉盛 UV-K6（2025 新批次）在美国车载使用的折腾心得：先备份校准，刷 F4HWN Bandscope 版，再用 CHIRP 写入 NOAA &#x2F; CB &#x2F; MURS &#x2F; FRS 信道表。本文自动同步自 GitHub 仓库 README。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-16T06:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-16T21:34:38.000Z">
+<meta property="article:author" content="塔可taco">
+<meta property="article:tag" content="CHIRP">
+<meta property="article:tag" content="F4HWN">
+<meta property="article:tag" content="UV-K6">
+<meta property="article:tag" content="无线电">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道 - 塔可随记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wzqvip.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":false,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>塔可随记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/hardware/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>硬件杂谈</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/teardown/" target="_self">
+                <i class="iconfont icon-eye"></i>
+                <span>拆解</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/hardware/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>硬件杂谈</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/teardown/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-eye"></i>
+                  <span>拆解</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>归档</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-16 14:00" pubdate>
+          2026年12月16日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>本文自动同步自 GitHub 仓库 <a target="_blank" rel="noopener" href="https://github.com/wzqvip/uv-k6-us-notes">wzqvip&#x2F;uv-k6-us-notes</a> 的 <code>README.md</code>，最后更新于 2026-12-17。仓库里有完整的脚本、备份和手册。</p>
+</blockquote>
+<p>泉盛 <strong>UV-K6</strong>（2025 年新批次）在<strong>美国车载</strong>使用的个人折腾心得：备份校准 → 刷 F4HWN → 写美国信道表。
+附带几个小脚本，全部走 K 头写频线，Windows 下实测可用。</p>
+<blockquote>
+<p>个人笔记，不保证适用于所有批次。刷机、写频前先备份；发射前确认自己有相应执照。</p>
+</blockquote>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/wzqvip/uv-k6-us-notes/blob/main/MANUAL.md">MANUAL.md</a></td>
+<td><strong>中文快速上手手册</strong>：按键、扫描、频谱图、发射安全、车上推荐设置</td>
+</tr>
+<tr>
+<td><code>channels/us_car.csv</code></td>
+<td>美国车载信道表（NOAA &#x2F; CB &#x2F; MURS &#x2F; FRS-GMRS &#x2F; 业余呼叫），CHIRP 通用 CSV</td>
+</tr>
+<tr>
+<td><code>channels/cmh_air.csv</code></td>
+<td>哥伦布（CMH &#x2F; LCK &#x2F; OSU &#x2F; TZR）航空信道，AM，只收（<code>tools/make_cmh_air_csv.py</code> 生成）</td>
+</tr>
+<tr>
+<td><code>tools/uvk_backup.py</code></td>
+<td>只读：握手、探测、读引导程序版本、整片 EEPROM 备份</td>
+</tr>
+<tr>
+<td><code>tools/uvk_flash.py</code></td>
+<td>刷固件（F4HWN 网页刷机代码的 Python 移植，默认只检查）</td>
+</tr>
+<tr>
+<td><code>tools/chirp_program.py</code></td>
+<td>用 CHIRP 核心库 + F4HWN 驱动写信道，自动把 TXLock 设为 ON</td>
+</tr>
+<tr>
+<td><code>tools/make_us_car_csv.py</code></td>
+<td>生成 <code>us_car.csv</code></td>
+</tr>
+<tr>
+<td><code>tools/losehu_bl_info.py</code></td>
+<td>离线解析 losehu 多系统引导的 512 KB 备份，列出 &#x2F; 提取各个系统</td>
+</tr>
+<tr>
+<td><code>chirp/</code></td>
+<td>F4HWN v4.3 官方 CHIRP 驱动</td>
+</tr>
+<tr>
+<td><code>firmware/</code></td>
+<td>F4HWN v4.3 Bandscope 固件</td>
+</tr>
+<tr>
+<td><code>backups/</code></td>
+<td>这台机器的备份（含出厂校准）；<code>backups/k5-2/</code> 是第二台</td>
+</tr>
+</tbody></table>
+<h2 id="心得摘要"><a href="#心得摘要" class="headerlink" title="心得摘要"></a>心得摘要</h2><ol>
+<li><strong>先备份校准。</strong> 校准区 0x1E00–0x1FFF 是每台机器出厂单独调的，丢了没法从别的机器补。读 8 KiB EEPROM 就够了（更高地址是镜像）。</li>
+<li><strong>我这台是 V1 架构</strong>（DP32G030）。原厂固件 <code>3.00.22</code>，引导程序 <code>3.00.02</code>。网上说的 &quot;2025 新版换 PY32 主控&quot; 至少不适用于这台；判断方法是进刷机模式，看引导程序发出的信息（<code>uvk_backup.py bootinfo</code>）。</li>
+<li><strong>固件选 F4HWN Bandscope 版</strong>：有频谱图，没有 FM 收音机和 VOX，车上正合适。F4HWN 的固件版本号以 <code>*</code> 开头，引导程序 3.00.02 能直接通过版本检查。</li>
+<li><strong>网页刷机需要 Chrome &#x2F; Edge 的 WebSerial</strong>。用不了就用 <code>tools/uvk_flash.py</code>，它和网页刷机工具解出的固件逐字节一致。</li>
+<li><strong>固件和信道是分开写的</strong>：固件在 MCU Flash（刷机模式写），信道和设置在 EEPROM（正常开机用 CHIRP 写）。刷固件不会动信道和校准。</li>
+<li><strong>TXLock 是大坑</strong>：F4HWN 只有在信道 TXLock&#x3D;ON 时才让 F Lock 发射频段锁生效。CHIRP 驱动默认写 OFF，等于这个信道绕过频段锁。用 <code>chirp_program.py</code> 写可以自动处理。</li>
+<li><strong>美国用法</strong>：这台机器没有 CB &#x2F; FRS &#x2F; GMRS &#x2F; MURS 的 FCC 认证，这些频段只收不发。F Lock 没执照选 <code>DISABLE ALL</code>，有执照选 <code>FCC HAM</code>。CB 27 MHz 能收，但灵敏度一般。高速巡警多为 P25 数字，收不了。</li>
+<li><strong>不要用泉盛原厂 CPS 写频</strong>，它会覆盖 F4HWN 的设置。</li>
+</ol>
+<h2 id="这台机器"><a href="#这台机器" class="headerlink" title="这台机器"></a>这台机器</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>型号</td>
+<td>UV-K6（2025.11 批次）</td>
+</tr>
+<tr>
+<td>SN</td>
+<td><code>QK6025081109294</code></td>
+</tr>
+<tr>
+<td>IC ID &#x2F; FCC ID</td>
+<td>30518-UVK5 &#x2F; XBPUV-K5</td>
+</tr>
+<tr>
+<td>写频线</td>
+<td>Prolific PL2303 → <code>COM60</code>，38400</td>
+</tr>
+<tr>
+<td>原厂固件 &#x2F; 引导程序</td>
+<td><code>3.00.22</code> &#x2F; <code>3.00.02</code></td>
+</tr>
+<tr>
+<td>现在的固件</td>
+<td><strong>F4HWN v4.3 Bandscope</strong></td>
+</tr>
+</tbody></table>
+<h2 id="第二台：UV-K5-改-4Mbit-losehu-多系统"><a href="#第二台：UV-K5-改-4Mbit-losehu-多系统" class="headerlink" title="第二台：UV-K5 改 4Mbit + losehu 多系统"></a>第二台：UV-K5 改 4Mbit + losehu 多系统</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>型号 &#x2F; SN</td>
+<td>UV-K5（2023.10 批次） &#x2F; <code>QK5202301017899</code></td>
+</tr>
+<tr>
+<td>改装</td>
+<td>EEPROM 换成 4 Mbit（512 KB），刷了 losehu 的多系统引导 <a target="_blank" rel="noopener" href="https://github.com/losehu/uv-k5-bootloader-custom">uv-k5-bootloader-custom</a>（<code>L_BL002</code>）</td>
+</tr>
+<tr>
+<td>写频线</td>
+<td>同一根 PL2303 → <code>COM61</code>（换了 USB 口，编号就变）</td>
+</tr>
+<tr>
+<td>4 个系统</td>
+<td>1 <code>LOSEHU132H</code> · 2 原厂 <code>3.00.22</code> · 3 <code>CEC_0.3V</code> · 4 <code>IJV MOD</code></td>
+</tr>
+</tbody></table>
+<p>要点：</p>
+<ul>
+<li><strong>开机先进选系统菜单时串口不工作</strong>，进入某个系统后才能握手。</li>
+<li><strong>读 512 KB 要用 LOSEHU 的扩展读命令 <code>0x052B</code></strong>（32 位地址）。标准 <code>0x051B</code> 只有 16 位地址，最多 64 KB：
+<code>uvk_backup.py --port COM61 dump --ext --size 0x80000</code>，约 10 分钟，读两遍比对。</li>
+<li>存储布局：0x00000–0x3FFFF 是四个系统<strong>共用</strong>的信道 &#x2F; 设置 &#x2F; 校准 &#x2F; 字库；0x40000 是系统目录（数量、每项 32 字节：名字 + 起止地址）；0x41000 是第二级引导；0x44000 往后存四个固件，<strong>已经满了</strong>（只剩不到 1 KB）。</li>
+<li><strong>0x1FF0 是公用字节</strong>：引导程序把它当启动模式标记，而 egzumer 系固件（LOSEHU、F4HWN）每次开机都把编译选项写到 0x1FF0–0x1FF1（这台现在是 LOSEHU 写的 <code>01 13</code>）。现有系统和引导共存正常，F4HWN 也只是读改写这 8 字节，风险和 LOSEHU 相当。但<strong>别用会整段写回 0x1E00–0x2000 的「恢复校准」工具</strong>。</li>
+<li>换系统用 losehu 的网页工具 k5web（k5.vicicode.com，需要 Chrome &#x2F; Edge）。存储已满，换任何一个都要重排四个位置。</li>
+<li>整片 512 KB 备份和提取出的固件里有原厂 &#x2F; 第三方闭源固件，<strong>只留在本机，不进仓库</strong>（见 <code>.gitignore</code>）。仓库里只有前 8 KB 的分区文件和 <code>manifest.json</code>（含整片的 SHA-256）。</li>
+</ul>
+<h2 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell">python <span class="hljs-literal">-m</span> venv .venv<br>.\.venv\Scripts\python <span class="hljs-literal">-m</span> pip install <span class="hljs-literal">-r</span> requirements.txt<br></code></pre></td></tr></table></figure>
+
+<p>CHIRP 官方下载站有 Cloudflare 验证，<code>requirements.txt</code> 改从 CHIRP 的 GitHub 源码安装核心库，不需要图形界面。</p>
+<h2 id="常用命令"><a href="#常用命令" class="headerlink" title="常用命令"></a>常用命令</h2><p>连接要点：电台关机 → K 头插到底 → 开机。报 <code>no reply from radio</code> 基本都是 K 头没插紧或 COM 口选错。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-comment"># 握手 / 完整备份（读两遍比对）</span><br>.\.venv\Scripts\python tools\uvk_backup.py <span class="hljs-literal">--port</span> COM60 hello<br>.\.venv\Scripts\python tools\uvk_backup.py <span class="hljs-literal">--port</span> COM60 dump<br><br><span class="hljs-comment"># 读引导程序版本（先按住 PTT 开机进刷机模式；只听不发）</span><br>.\.venv\Scripts\python tools\uvk_backup.py <span class="hljs-literal">--port</span> COM60 bootinfo<br><br><span class="hljs-comment"># 刷固件（刷机模式；不加 --flash 只检查）</span><br>.\.venv\Scripts\python tools\uvk_flash.py <span class="hljs-literal">--port</span> COM60 firmware\f4hwn.bandscope.packed.v4.<span class="hljs-number">3</span>.bin<br>.\.venv\Scripts\python tools\uvk_flash.py <span class="hljs-literal">--port</span> COM60 firmware\f4hwn.bandscope.packed.v4.<span class="hljs-number">3</span>.bin <span class="hljs-literal">--flash</span><br><br><span class="hljs-comment"># 写信道（正常开机；不加 --write 只预演）</span><br>.\.venv\Scripts\python tools\chirp_program.py <span class="hljs-literal">--port</span> COM60 channels\us_car.csv<br>.\.venv\Scripts\python tools\chirp_program.py <span class="hljs-literal">--port</span> COM60 channels\us_car.csv <span class="hljs-literal">--write</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="信道表-channels-us-car-csv"><a href="#信道表-channels-us-car-csv" class="headerlink" title="信道表 channels/us_car.csv"></a>信道表 <code>channels/us_car.csv</code></h2><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>内容</th>
+<th>扫描列表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–7</td>
+<td>NOAA 天气 WX1–7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>CB19 卡车 &#x2F; CB9 紧急 &#x2F; CB17（AM）</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11–15</td>
+<td>MURS 1–5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>16–37</td>
+<td>FRS &#x2F; GMRS 1–22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>38–39</td>
+<td>业余 146.52 &#x2F; 446.00 呼叫频率</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h2 id="备份文件"><a href="#备份文件" class="headerlink" title="备份文件"></a>备份文件</h2><p><code>backups/&lt;时间戳&gt;/</code>：<code>eeprom_full_0000_2000.bin</code>（完整镜像）、<code>channels_*</code>、<code>settings_*</code>、<code>calibration_1E00_2000.bin</code>、<code>manifest.json</code>（SHA-256）。
+最初的原厂状态备份在 <code>backups/20261216-013434/</code>，<code>device_info.json</code> 里有铭牌信息。</p>
+<h2 id="折腾记录"><a href="#折腾记录" class="headerlink" title="折腾记录"></a>折腾记录</h2><ul>
+<li><strong>2026-12-16 备份</strong>：原厂 3.00.22，读两遍一致 → <code>backups/20261216-013434/</code>。</li>
+<li><strong>2026-12-16 刷机</strong>：F4HWN v4.3 Bandscope（SHA-256 <code>1246DEF1…C14C</code>）。刷完只有 0x1FF0–0x1FF1 两个空闲字节被 F4HWN 用掉，出厂校准没动 → <code>backups/20261216-015110/</code>。</li>
+<li><strong>2026-12-16 写频</strong>：39 个美国信道，TXLock 全部设为 ON。写入前的镜像在 <code>backups/20261216-020156-chirp/chirp_before.img</code>。读回结果与预期逐字节一致，校准没动 → <code>backups/20261216-020211/</code>。</li>
+<li><strong>2026-12-16 第二台备份</strong>：UV-K5 4Mbit，跑 LOSEHU132H，扩展读 512 KB 两遍一致 → <code>backups/k5-2/20261216-160901/</code>。</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Hardware/" class="category-chain-item">Hardware</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%97%A0%E7%BA%BF%E7%94%B5/" class="print-no-link">#无线电</a>
+      
+        <a href="/tags/UV-K6/" class="print-no-link">#UV-K6</a>
+      
+        <a href="/tags/F4HWN/" class="print-no-link">#F4HWN</a>
+      
+        <a href="/tags/CHIRP/" class="print-no-link">#CHIRP</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>UV-K6 美国车载折腾笔记：备份校准、刷 F4HWN、写信道</div>
+      <div>https://wzqvip.github.io/posts/uv-k6-us-notes/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>塔可taco</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月16日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/2023_hyundai_santa_fe_phev_tm_can/" title="">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile"></span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/beyond-0.1/" title="Beyond 0.1: Training a neural network while it decodes">
+                        <span class="hidden-mobile">Beyond 0.1: Training a neural network while it decodes</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"wzqvip/wzqvip.github.io","repo-id":"R_kgDOPBveyQ","category":"Announcements","category-id":"DIC_kwDOPBveyc4DGe0K","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"top","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/custom.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
